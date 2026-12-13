@@ -66,10 +66,10 @@ cd ~/Desktop                    # macOS, atajo equivalente
 
 Una **ruta** es la dirección de un archivo o carpeta. Puede ser:
 
-- **Absoluta** (empieza desde la raíz): `/Users/luis/Projects/MDA13_ML` (mac) o `C:\Users\luis\Projects\MDA13_ML` (Windows).
+- **Absoluta** (empieza desde la raíz): `/Users/luis/Projects/OMDA14_ML` (mac) o `C:\Users\luis\Projects\OMDA14_ML` (Windows).
 - **Relativa** (empieza desde donde estás): `data/canadata_leads.csv` significa "la carpeta `data` que está aquí, dentro su archivo `canadata_leads.csv`".
 
-`..` significa "subir un nivel". Si estás en `MDA13_ML/data/` y haces `cd ..`, vas a `MDA13_ML/`.
+`..` significa "subir un nivel". Si estás en `OMDA14_ML/data/` y haces `cd ..`, vas a `OMDA14_ML/`.
 
 ---
 
@@ -79,8 +79,8 @@ Una **ruta** es la dirección de un archivo o carpeta. Puede ser:
 
 ```sh
 pwd
-# /Users/luis/Projects/MDA13_ML       (mac)
-# C:\Users\luis\Projects\MDA13_ML     (windows)
+# /Users/luis/Projects/OMDA14_ML       (mac)
+# C:\Users\luis\Projects\OMDA14_ML     (windows)
 ```
 
 En Windows si `pwd` no funciona, prueba `cd` solo (sin argumentos).
@@ -128,7 +128,7 @@ Empieza a escribir un nombre y pulsa **Tab**. La terminal lo completa por ti. Si
 
 ```sh
 cd Pro       # luego Tab → cd Projects/
-cd Projects/MDA  # luego Tab → cd Projects/MDA13_ML/
+cd Projects/MDA  # luego Tab → cd Projects/OMDA14_ML/
 ```
 
 Tab te ahorra escribir y te confirma que el path existe. Úsalo siempre.
@@ -157,7 +157,7 @@ Estás intentando entrar en una carpeta que no existe en el directorio actual. C
 
 El programa que invocas no está en el PATH. Causas típicas:
 
-- te falta activar el entorno de conda: `conda activate mda13_ml`,
+- te falta activar el entorno de conda: `conda activate omda14_ml`,
 - no instalaste el programa,
 - está instalado pero la terminal no se ha refrescado: cierra y reabre la terminal.
 
@@ -176,12 +176,12 @@ pwd                    # ¿dónde estás?
 cd ~                   # vuelve a home
 pwd                    # confirma
 ls                     # mac/linux | dir en windows
-mkdir mda13_test       # crea una carpeta de prueba
-cd mda13_test          # entra
+mkdir omda14_test       # crea una carpeta de prueba
+cd omda14_test          # entra
 pwd                    # confirma que estás dentro
 cd ..                  # sale
 pwd                    # confirma que saliste
-rmdir mda13_test       # borra la carpeta vacía (ojo: NO usar rm -rf sin saber)
+rmdir omda14_test       # borra la carpeta vacía (ojo: NO usar rm -rf sin saber)
 ```
 
 Si todo funcionó, ya tienes lo que necesitas para seguir [`SETUP.md`](SETUP.md).
@@ -196,17 +196,17 @@ Cada vez que vuelvas a trabajar en el proyecto:
 # 1. Abre VS Code en la carpeta del proyecto
 # 2. Abre la terminal integrada (Ctrl+` o Cmd+`)
 # 3. Activa el entorno
-conda activate mda13_ml
+conda activate omda14_ml
 
 # 4. Verifica que estás en la raíz del proyecto
-pwd                                # debería terminar en MDA13_ML
+pwd                                # debería terminar en OMDA14_ML
 ls                                 # ves data/, pre_class/, session1/, etc.
 
 # 5. Lanza lo que toque, por ejemplo:
 streamlit run session1/exercises/paso_1.py
 ```
 
-Cuando ves `(mda13_ml)` al inicio de la línea, el entorno está activo. Si no lo ves, vuelve a hacer `conda activate mda13_ml`.
+Cuando ves `(omda14_ml)` al inicio de la línea, el entorno está activo. Si no lo ves, vuelve a hacer `conda activate omda14_ml`.
 
 ---
 

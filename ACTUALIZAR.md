@@ -5,9 +5,9 @@ El taller publica el contenido de cada sesión en una rama distinta:
 | Día | Rama |
 |---|---|
 | Pre-clase | `main` |
-| 12 mayo (S1) | `session-1` |
-| 13 mayo (S2) | `session-2` |
-| 14 mayo (S3) | `session-3` |
+| 16 dic (S1) | `session-1` |
+| 17 dic (S2) | `session-2` |
+| 18 dic (S3) | `session-3` |
 
 Cada rama es **acumulativa**: `session-2` incluye lo de S1, `session-3` lo de S1 y S2.
 
@@ -15,7 +15,7 @@ Cada rama es **acumulativa**: `session-2` incluye lo de S1, `session-3` lo de S1
 
 ## Camino feliz — cómo cambiar a la rama del día
 
-En los primeros 20 minutos de cada sesión, ejecuta esto en la terminal integrada de VS Code (con el entorno `mda13_ml` activo):
+En los primeros 20 minutos de cada sesión, ejecuta esto en la terminal integrada de VS Code (con el entorno `omda14_ml` activo):
 
 ```sh
 git fetch
@@ -58,7 +58,7 @@ Si la rama `mi-trabajo` ya existe (porque ya hiciste esto antes), usa otro nombr
 
 ### "fatal: not a git repository"
 
-Estás en la carpeta equivocada. Asegúrate de que VS Code tiene abierta la carpeta raíz `MDA13_ML/` (no una carpeta padre ni una subcarpeta). En la terminal: `pwd` debería terminar en `MDA13_ML`.
+Estás en la carpeta equivocada. Asegúrate de que VS Code tiene abierta la carpeta raíz `OMDA14_ML/` (no una carpeta padre ni una subcarpeta). En la terminal: `pwd` debería terminar en `OMDA14_ML`.
 
 ### "error: pathspec 'session-1' did not match any file(s) known to git"
 
@@ -87,19 +87,19 @@ Si todo lo demás falla, **opción nuclear** — reclona y rearranca:
 
 ```sh
 cd ..
-mv MDA13_ML MDA13_ML_backup_$(date +%Y%m%d)
-git clone <URL del repo MDA13_ML>
-cd MDA13_ML
+mv OMDA14_ML OMDA14_ML_backup_$(date +%Y%m%d)
+git clone <URL del repo OMDA14_ML>
+cd OMDA14_ML
 # Recupera tu .env del backup:
-cp ../MDA13_ML_backup_*/.env ./    # nota: en Windows escribe el punto a mano
+cp ../OMDA14_ML_backup_*/.env ./    # nota: en Windows escribe el punto a mano
 # Activa el entorno y verifica:
-conda activate mda13_ml
+conda activate omda14_ml
 python setup_check.py
 # Y vuelve al flujo del día:
 git checkout session-1
 ```
 
-Tu trabajo anterior queda en `MDA13_ML_backup_*`. La nueva carpeta empieza limpia desde GitHub.
+Tu trabajo anterior queda en `OMDA14_ML_backup_*`. La nueva carpeta empieza limpia desde GitHub.
 
 ---
 

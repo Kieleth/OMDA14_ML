@@ -26,7 +26,7 @@
 #
 # ── Cómo ejecutar ──────────────────────────────────────────
 #
-# Desde la raíz del proyecto MDA13_ML:
+# Desde la raíz del proyecto OMDA14_ML:
 #
 #   streamlit run session1/exercises/paso_1.py
 #

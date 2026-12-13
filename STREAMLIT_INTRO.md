@@ -1,6 +1,6 @@
 # Streamlit en 10 minutos
 
-Refresher rápido. Si has hecho el taller anterior (FitLife / MDA13_isdi), esto es repaso. Si no, léelo entero — vas a usar Streamlit desde la primera sesión.
+Refresher rápido. Si has hecho el taller anterior (FitLife, septiembre), esto es repaso. Si no, léelo entero — vas a usar Streamlit desde la primera sesión.
 
 ---
 
