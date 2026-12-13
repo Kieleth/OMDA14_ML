@@ -1,4 +1,4 @@
-# Pre-class checklist — MDA13 ML Tradicional vs LLM
+# Pre-class checklist — OMDA14 ML Tradicional vs LLM
 
 Esta es la **única lista que necesitas**. Hay tres pistas. Lee la tabla de presupuesto y sabrás cuál te toca.
 
@@ -8,7 +8,7 @@ Esta es la **única lista que necesitas**. Hay tres pistas. Lee la tabla de pres
 
 | Pista | Tiempo | Para quién | Obligatorio |
 |---|---|---|---|
-| 🟢 **Esencial** | **~90 min** (rango 60-150 según tu velocidad) | **Todos** | **Sí — antes del 12 de mayo** |
+| 🟢 **Esencial** | **~90 min** (rango 60-150 según tu velocidad) | **Todos** | **Sí — antes del 16 de diciembre** |
 | 🟡 **Si eres nuevo** | +20 min | Si nunca has usado terminal o VS Code | Recomendado, no obligatorio |
 | 🔵 **Bonus** | +30-60 min | Si quieres llegar más fuerte a clase | No |
 
@@ -76,10 +76,10 @@ Crea cuenta en https://github.com → Sign up. Si ya tienes, sigue al paso 4.
    ```
 4. Clona:
    ```sh
-   git clone <URL del repo MDA13_ML>
+   git clone <URL del repo OMDA14_ML>
    ```
    Luis te pasa la URL en el chat de la clase.
-5. En VS Code: `File → Open Folder...`, selecciona `MDA13_ML`.
+5. En VS Code: `File → Open Folder...`, selecciona `OMDA14_ML`.
 
 **Cómo sé que está bien**: en el panel izquierdo veo `data/`, `pre_class/`, `session1/`, `README.md`, etc.
 
@@ -107,17 +107,17 @@ python --version           # devuelve "Python 3.x.x"
 
 ### 6. Crea el entorno e instala dependencias (10 min)
 
-En la terminal integrada de VS Code, dentro de `MDA13_ML/`:
+En la terminal integrada de VS Code, dentro de `OMDA14_ML/`:
 
 ```sh
-conda create -n mda13_ml python=3.12 -y
-conda activate mda13_ml
+conda create -n omda14_ml python=3.12 -y
+conda activate omda14_ml
 pip install -r requirements.txt
 ```
 
-Cuando veas `(mda13_ml)` al inicio de la línea, el entorno está activo. Cada vez que abras una terminal nueva, `conda activate mda13_ml` otra vez.
+Cuando veas `(omda14_ml)` al inicio de la línea, el entorno está activo. Cada vez que abras una terminal nueva, `conda activate omda14_ml` otra vez.
 
-En VS Code, selecciona el intérprete: `Cmd+Shift+P` / `Ctrl+Shift+P` → `Python: Select Interpreter` → el que diga `mda13_ml`. Detalles en [`VSCODE_TIPS.md`](VSCODE_TIPS.md) sección 6.
+En VS Code, selecciona el intérprete: `Cmd+Shift+P` / `Ctrl+Shift+P` → `Python: Select Interpreter` → el que diga `omda14_ml`. Detalles en [`VSCODE_TIPS.md`](VSCODE_TIPS.md) sección 6.
 
 **(macOS) Recomendado**: para que xgboost funcione del todo,
 
@@ -137,9 +137,9 @@ Imprime `ok`. Si no, [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) → "ModuleNotFo
 
 ### 7. Crea el archivo `.env` con la API key (1 min)
 
-Luis te pasa una key en el chat (formato `sk-...`).
+Te pasamos la key en clase (formato `sk-...`).
 
-En la raíz de `MDA13_ML/`, crea un archivo llamado **exactamente** `.env` (con punto al inicio, sin extensión). Click derecho sobre la carpeta del proyecto en el explorador → `New File` → `.env`.
+En la raíz de `OMDA14_ML/`, crea un archivo llamado **exactamente** `.env` (con punto al inicio, sin extensión). Click derecho sobre la carpeta del proyecto en el explorador → `New File` → `.env`.
 
 Contenido:
 
@@ -168,7 +168,7 @@ Espera todo verde en las 8 secciones (con `.env` correcto). Si algo en rojo o am
 Luego ejecuta el warm-up:
 
 1. Abre `pre_class/1_classical_models.ipynb` en VS Code.
-2. Si te pide kernel, elige el de `mda13_ml`.
+2. Si te pide kernel, elige el de `omda14_ml`.
 3. `Run All` arriba en la barra del notebook.
 
 Tarda <3 min. Aparecen 4 archivos `.pkl` en `session1/models/`.
@@ -191,8 +191,8 @@ Es el caso de Cañadata: contexto, datos, pregunta de negocio.
 
 ## ✅ Estás listo cuando...
 
-- [ ] VS Code abre la carpeta `MDA13_ML/` y veo todos los archivos.
-- [ ] Una terminal con `(mda13_ml)` al inicio.
+- [ ] VS Code abre la carpeta `OMDA14_ML/` y veo todos los archivos.
+- [ ] Una terminal con `(omda14_ml)` al inicio.
 - [ ] `python setup_check.py` todo en verde.
 - [ ] `session1/models/` tiene los 4 `.pkl`.
 - [ ] He leído `ENUNCIADO.md`.
@@ -216,7 +216,7 @@ Es el caso de Cañadata: contexto, datos, pregunta de negocio.
 
 **MDA12 invitees**:
 
-Si no hiciste el taller anterior (FitLife, GenAI conversacional), repásalo: [`Kieleth/mda13-fitlife-workshop`](https://github.com/Kieleth/mda13-fitlife-workshop). En S2 nos apoyamos en el patrón text-to-code que se enseñó allí. Cuenta como bonus, no esencial.
+Si no hiciste el taller anterior (FitLife, GenAI conversacional), repásalo: [`Kieleth/omda14-fitlife-workshop`](https://github.com/Kieleth/omda14-fitlife-workshop). En S2 nos apoyamos en el patrón text-to-code que se enseñó allí. Cuenta como bonus, no esencial.
 
 ---
 

@@ -452,7 +452,7 @@ Hecho. El conflicto está resuelto. La rama está unida.
 
 ```bash
 git checkout -b probar-gpt4
-# Cambias el modelo en tu app de gpt-4.1-mini a gpt-4.1
+# Cambias el modelo en tu app de gpt-4.1-mini a o4-mini
 # Pruebas varias preguntas, comparas resultados
 # Si va mejor:
 git checkout main
@@ -600,7 +600,7 @@ cd ..
 ```
 
 ```
-mv MDA13_ML MDA13_ML-backup
+mv OMDA14_ML OMDA14_ML-backup
 ```
 
 ```
@@ -608,15 +608,15 @@ git clone <URL del repo>
 ```
 
 ```
-cd MDA13_ML
+cd OMDA14_ML
 ```
 
-Vuestro trabajo anterior está en la carpeta `MDA13_ML-backup`. La nueva carpeta es una copia limpia de GitHub.
+Vuestro trabajo anterior está en la carpeta `OMDA14_ML-backup`. La nueva carpeta es una copia limpia de GitHub.
 
 Después de esto, recordad activar el entorno:
 
 ```
-conda activate mda13_ml
+conda activate omda14_ml
 ```
 
 Y verificar que todo funciona:

@@ -1,6 +1,6 @@
 # Guía de instalación
 
-**Taller MDA13 — ML Tradicional vs Enfoque LLM**
+**Taller OMDA14 — ML Tradicional vs Enfoque LLM**
 
 Preparación previa a la primera sesión. Necesitas completar todos los pasos de este documento ANTES de la primera clase. Tiempo estimado: 30-60 minutos según tu sistema y conexión.
 
@@ -23,7 +23,7 @@ La configuración final del entorno en VS Code (intérprete, terminal, API key) 
 - [ ] Python instalado (Anaconda o estándar)
 - [ ] Extensión Python en VS Code
 - [ ] Extensión GitHub Copilot en VS Code
-- [ ] Entorno `mda13_ml` creado y dependencias instaladas
+- [ ] Entorno `omda14_ml` creado y dependencias instaladas
 - [ ] (macOS) `brew install libomp` para que xgboost funcione
 - [ ] `python setup_check.py` muestra todos los checks en verde (incluido el ping a OpenAI)
 - [ ] Archivo `.env` con tu `OPENAI_API_KEY`
@@ -76,11 +76,11 @@ Si no tienes, crea una en https://github.com. La necesitarás para clonar el rep
 4. Clona:
 
    ```
-   git clone <URL del repo MDA13_ML>
+   git clone <URL del repo OMDA14_ML>
    ```
 
    La URL te la pasa Luis por el chat de la clase.
-5. Abre la carpeta clonada en VS Code: `File > Open Folder`, selecciona `MDA13_ML`.
+5. Abre la carpeta clonada en VS Code: `File > Open Folder`, selecciona `OMDA14_ML`.
 
 A partir de aquí, todo se hace desde VS Code.
 
@@ -132,19 +132,19 @@ Durante el taller, Copilot estará desactivado por defecto. Lo usaremos en momen
 
 ## 8. Crear el entorno y instalar dependencias
 
-> **¿Qué es un entorno?** Un espacio aislado donde se instalan las librerías de un proyecto, separadas del resto de tu Python. Así dos proyectos pueden usar versiones distintas de pandas sin pelearse. Cuando un entorno está "activo", `python` y `pip` apuntan al de ese entorno. Lo verás indicado entre paréntesis al inicio de la línea: `(mda13_ml) $`.
+> **¿Qué es un entorno?** Un espacio aislado donde se instalan las librerías de un proyecto, separadas del resto de tu Python. Así dos proyectos pueden usar versiones distintas de pandas sin pelearse. Cuando un entorno está "activo", `python` y `pip` apuntan al de ese entorno. Lo verás indicado entre paréntesis al inicio de la línea: `(omda14_ml) $`.
 
 ### Con Anaconda
 
-En la terminal de VS Code (estando en la carpeta `MDA13_ML`):
+En la terminal de VS Code (estando en la carpeta `OMDA14_ML`):
 
 ```
-conda create -n mda13_ml python=3.12 -y
-conda activate mda13_ml
+conda create -n omda14_ml python=3.12 -y
+conda activate omda14_ml
 pip install -r requirements.txt
 ```
 
-Cuando veas `(mda13_ml)` al inicio de la línea, el entorno está activo. **Cada vez que abras una terminal nueva** tienes que re-activarlo: `conda activate mda13_ml`.
+Cuando veas `(omda14_ml)` al inicio de la línea, el entorno está activo. **Cada vez que abras una terminal nueva** tienes que re-activarlo: `conda activate omda14_ml`.
 
 `pip install -r requirements.txt` instala de golpe todas las librerías que el taller necesita: streamlit, pandas, scikit-learn, xgboost, statsmodels, openai, etc. La lista completa está en [`requirements.txt`](requirements.txt).
 
@@ -152,15 +152,15 @@ Cuando veas `(mda13_ml)` al inicio de la línea, el entorno está activo. **Cada
 
 - **Mac/Linux**:
   ```
-  python3 -m venv mda13_ml_env
-  source mda13_ml_env/bin/activate
+  python3 -m venv omda14_ml_env
+  source omda14_ml_env/bin/activate
   pip install -r requirements.txt
   ```
 
 - **Windows**:
   ```
-  python -m venv mda13_ml_env
-  mda13_ml_env\Scripts\activate
+  python -m venv omda14_ml_env
+  omda14_ml_env\Scripts\activate
   pip install -r requirements.txt
   ```
 
@@ -204,7 +204,7 @@ streamlit run test_app.py
 
 ## 11. Archivo `.env` con la API key
 
-Crea un archivo llamado exactamente `.env` (con punto al inicio, sin extensión) en la raíz de `MDA13_ML/`. Contenido:
+Crea un archivo llamado exactamente `.env` (con punto al inicio, sin extensión) en la raíz de `OMDA14_ML/`. Contenido:
 
 ```
 OPENAI_API_KEY=sk-...
@@ -238,8 +238,8 @@ Abre `ENUNCIADO.md` (clic derecho > "Open Preview" en VS Code) y léelo antes de
 ## Resumen — lo que debes tener antes de S1
 
 - VS Code + Git + Python instalados
-- Repo `MDA13_ML` clonado y abierto
-- Entorno `mda13_ml` activo, dependencias instaladas
+- Repo `OMDA14_ML` clonado y abierto
+- Entorno `omda14_ml` activo, dependencias instaladas
 - (macOS) libomp instalado
 - `.env` con `OPENAI_API_KEY` válida
 - `python setup_check.py` todo en verde
@@ -252,7 +252,7 @@ Abre `ENUNCIADO.md` (clic derecho > "Open Preview" en VS Code) y léelo antes de
 
 **`conda: command not found`**: Anaconda no se instaló correctamente o la terminal no lo ve. En Windows usa Anaconda Prompt; en Mac cierra/reabre la terminal.
 
-**`python no se reconoce`**: el entorno no está activado. Mira si ves `(mda13_ml)` al inicio. Si no, `conda activate mda13_ml`.
+**`python no se reconoce`**: el entorno no está activado. Mira si ves `(omda14_ml)` al inicio. Si no, `conda activate omda14_ml`.
 
 **`pip no se reconoce`**: con el entorno activo, prueba `python -m pip install -r requirements.txt`.
 

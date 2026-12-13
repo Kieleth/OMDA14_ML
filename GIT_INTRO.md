@@ -48,7 +48,7 @@ Si el experimento sale bien, lo unes a `main`. Si sale mal, borras la rama y tu 
 
 ### 3. Repositorio = la carpeta de tu proyecto + todo su historial
 
-Un **repositorio** (o "repo") es simplemente una carpeta de archivos que tiene Git activado. Eso significa que Git está registrando los cambios. La carpeta del taller (`MDA13_ML`) es un repositorio.
+Un **repositorio** (o "repo") es simplemente una carpeta de archivos que tiene Git activado. Eso significa que Git está registrando los cambios. La carpeta del taller (`OMDA14_ML`) es un repositorio.
 
 ---
 

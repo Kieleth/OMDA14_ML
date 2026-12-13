@@ -1,8 +1,8 @@
-# MDA13 — ML Tradicional vs Enfoque LLM
+# OMDA14 — ML Tradicional vs Enfoque LLM
 
 Taller práctico online de tres sesiones impartido por **Luis Guzmán** (ISDI, Master Data Analysis & AI). Construirás un dashboard en Streamlit que sirve cuatro modelos de ML clásicos sobre un dataset B2B sintético, y los compararás contra varios enfoques LLM. Al final tendrás criterio para decidir qué desplegarías en producción y por qué.
 
-**Fechas**: 12, 13 y 14 de mayo, online por Zoom. Detalles en la sección _Las tres sesiones_ más abajo.
+**Fechas**: 16, 17 y 18 de diciembre, de 18:00 a 20:30 (hora de Madrid; el viernes hasta las 20:00), online por Zoom. Detalles en la sección _Las tres sesiones_ más abajo.
 
 ---
 
@@ -36,7 +36,7 @@ Listo. Ya tienes el proyecto abierto. Si VS Code te suena a chino, lee [`VSCODE_
    (URL la pasa Luis por el chat de la clase.)
 4. Entra en la carpeta y ábrela en VS Code:
    ```sh
-   cd MDA13_ML
+   cd OMDA14_ML
    code .
    ```
    Si `code .` no funciona, abre VS Code a mano y `File → Open Folder`.
@@ -52,7 +52,7 @@ Si `cd` o `git` te resultan extraños, lee [`TERMINAL_BASICS.md`](TERMINAL_BASIC
    ```cmd
    cd Desktop
    git clone <URL del repo>
-   cd MDA13_ML
+   cd OMDA14_ML
    code .
    ```
 
@@ -73,7 +73,7 @@ Solo si A, B y C te dan problemas serios:
 
 ## Después de clonar
 
-Abre la carpeta `MDA13_ML` en VS Code y abre [`PRE_CLASS_CHECKLIST.md`](PRE_CLASS_CHECKLIST.md). Es la **única lista** que necesitas. Te lleva paso a paso desde aquí hasta llegar a clase con todo listo.
+Abre la carpeta `OMDA14_ML` en VS Code y abre [`PRE_CLASS_CHECKLIST.md`](PRE_CLASS_CHECKLIST.md). Es la **única lista** que necesitas. Te lleva paso a paso desde aquí hasta llegar a clase con todo listo.
 
 ---
 
@@ -81,7 +81,7 @@ Abre la carpeta `MDA13_ML` en VS Code y abre [`PRE_CLASS_CHECKLIST.md`](PRE_CLAS
 
 | Pista | Tiempo | Quién | Obligatorio |
 |---|---|---|---|
-| 🟢 **Esencial** | ~90 min (rango 60-150) | **Todos** | **Sí, antes del 12 mayo** |
+| 🟢 **Esencial** | ~90 min (rango 60-150) | **Todos** | **Sí, antes del 16 de diciembre** |
 | 🟡 Si eres nuevo | +20 min | Si nunca usaste terminal o VS Code | Recomendado |
 | 🔵 Bonus | +30-60 min | Si quieres llegar más fuerte | No |
 
@@ -91,13 +91,13 @@ Abre la carpeta `MDA13_ML` en VS Code y abre [`PRE_CLASS_CHECKLIST.md`](PRE_CLAS
 
 ## Las tres sesiones de un vistazo
 
-| Sesión | Fecha | 19:00–21:30 | 21:30–22:00 |
-|---|---|---|---|
-| S1 | 12 May (mar) | Luis · Streamlit + 4 modelos clásicos | Miguel · automatización |
-| S2 | 13 May (mié) | Luis · tres modos LLM sobre el dashboard | Miguel · automatización |
-| S3 | 14 May (jue) | Luis · comparación + ship-it (hasta 20:30) | Miguel · cierre |
+| Sesión | Fecha | 18:00–20:30 (hora de Madrid) |
+|---|---|---|
+| S1 | 16 dic (mié) | Streamlit + 4 modelos clásicos |
+| S2 | 17 dic (jue) | tres modos LLM sobre el dashboard |
+| S3 | 18 dic (vie) | comparación + ship-it (hasta 20:00) |
 
-Q&A es fluido durante el slot de Luis. Resolvemos las dudas a medida que aparecen.
+Q&A es fluido durante toda la sesión. Resolvemos las dudas a medida que aparecen.
 
 ### Cadencia por sesión
 
@@ -118,9 +118,9 @@ Este repo arranca solo con el **kit de pre-clase** en la rama `main` (lo que nec
 | Día | Rama | Contenido |
 |---|---|---|
 | Pre-clase (ahora) | `main` | Sólo el kit de pre-clase |
-| 12 mayo · S1 | `session-1` | Pre-clase + ejercicios S1 |
-| 13 mayo · S2 | `session-2` | Pre-clase + S1 + ejercicios S2 |
-| 14 mayo · S3 | `session-3` | Pre-clase + S1 + S2 + ejercicios S3 |
+| 16 dic · S1 | `session-1` | Pre-clase + ejercicios S1 |
+| 17 dic · S2 | `session-2` | Pre-clase + S1 + ejercicios S2 |
+| 18 dic · S3 | `session-3` | Pre-clase + S1 + S2 + ejercicios S3 |
 
 En los primeros 20 minutos de cada sesión, te pediremos que cambies de rama:
 
@@ -160,7 +160,7 @@ Si te da problemas (cambios locales sin guardar, conflictos), las recetas de res
 ## Stack
 
 - **VS Code** (editor)
-- **Python 3.12** + entorno conda `mda13_ml`
+- **Python 3.12** + entorno conda `omda14_ml`
 - **Streamlit** (frontend del dashboard)
 - **pandas, scikit-learn, xgboost, statsmodels, joblib** (ML)
 - **OpenAI API**, modelo `gpt-4.1-mini` (LLM)
@@ -190,4 +190,4 @@ Cuanto más concreto, antes lo arreglamos. "No me funciona" no ayuda; "el paso 8
 
 Durante la clase: pregunta cuando quieras. Q&A fluido.
 
-Nos vemos el 12 de mayo.
+Nos vemos el 16 de diciembre.

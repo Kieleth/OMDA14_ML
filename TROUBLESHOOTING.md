@@ -93,7 +93,7 @@ En macOS reciente solo existe `python3`, no `python`. Dos opciones:
 - O activa el entorno conda — dentro del entorno, `python` apunta a la versión correcta:
 
   ```sh
-  conda activate mda13_ml
+  conda activate omda14_ml
   python --version
   ```
 
@@ -109,8 +109,8 @@ Al ejecutar un instalador descargado, macOS bloquea la primera vez. Lo lanzas ha
 Estás trabajando en una carpeta del sistema (Desktop a veces, /Applications, etc.). Mueve el proyecto a tu home:
 
 ```sh
-mv ~/Desktop/MDA13_ML ~/MDA13_ML
-cd ~/MDA13_ML
+mv ~/Desktop/OMDA14_ML ~/OMDA14_ML
+cd ~/OMDA14_ML
 ```
 
 Si es un problema de Xcode Command Line Tools:
@@ -157,7 +157,7 @@ conda init powershell
 Cierra PowerShell entera y vuelve a abrir. Ahora:
 
 ```powershell
-conda activate mda13_ml
+conda activate omda14_ml
 ```
 
 Si te da un error sobre execution policy:
@@ -268,10 +268,10 @@ which pip         # macOS / Linux
 where pip         # Windows
 ```
 
-Las dos rutas tienen que estar dentro de tu entorno (`mda13_ml` o `mda13_ml_env`). Si pip apunta a uno y python a otro, no se enteran. Soluciones:
+Las dos rutas tienen que estar dentro de tu entorno (`omda14_ml` o `omda14_ml_env`). Si pip apunta a uno y python a otro, no se enteran. Soluciones:
 
 ```sh
-conda activate mda13_ml
+conda activate omda14_ml
 python -m pip install -r requirements.txt   # forzamos pip dentro del python actual
 ```
 
@@ -282,7 +282,7 @@ python -m pip install -r requirements.txt   # forzamos pip dentro del python act
 Síntomas: `OPENAI_API_KEY` aparece como `None`, o `setup_check.py` dice ".env file missing".
 
 - El archivo se llama exactamente `.env` (con punto al inicio, sin extensión).
-- Está en la **raíz** del proyecto (`MDA13_ML/`), no dentro de subcarpetas.
+- Está en la **raíz** del proyecto (`OMDA14_ML/`), no dentro de subcarpetas.
 - En Windows, comprueba que no se llama `.env.txt` por accidente. Para ver extensiones reales: `Explorador → Ver → mostrar extensiones de archivo`.
 - Contenido sin comillas y sin espacios:
   ```
@@ -330,24 +330,24 @@ Si nada funciona y tienes que volver al punto cero (10-15 min):
 
 ```sh
 # 1. Mueve la carpeta vieja por si querías recuperar algo
-mv ~/MDA13_ML ~/MDA13_ML_backup_$(date +%Y%m%d)
+mv ~/OMDA14_ML ~/OMDA14_ML_backup_$(date +%Y%m%d)
 
 # 2. Borra el entorno conda
 conda deactivate
-conda env remove -n mda13_ml
+conda env remove -n omda14_ml
 
 # 3. Vuelve a clonar
 cd ~
 git clone <URL del repo>
-cd MDA13_ML
+cd OMDA14_ML
 
 # 4. Recrea el entorno
-conda create -n mda13_ml python=3.12 -y
-conda activate mda13_ml
+conda create -n omda14_ml python=3.12 -y
+conda activate omda14_ml
 pip install -r requirements.txt
 
 # 5. Recupera tu .env del backup
-cp ~/MDA13_ML_backup_*/​.env ./    # nota: tienes que escribir el punto manualmente
+cp ~/OMDA14_ML_backup_*/​.env ./    # nota: tienes que escribir el punto manualmente
 
 # 6. Verifica
 python setup_check.py
@@ -357,24 +357,24 @@ python setup_check.py
 
 ```powershell
 # 1. Backup
-Move-Item ~\MDA13_ML ~\MDA13_ML_backup
+Move-Item ~\OMDA14_ML ~\OMDA14_ML_backup
 
 # 2. Borra el env
 conda deactivate
-conda env remove -n mda13_ml
+conda env remove -n omda14_ml
 
 # 3. Re-clona
 cd ~
 git clone <URL del repo>
-cd MDA13_ML
+cd OMDA14_ML
 
 # 4. Recrea
-conda create -n mda13_ml python=3.12 -y
-conda activate mda13_ml
+conda create -n omda14_ml python=3.12 -y
+conda activate omda14_ml
 pip install -r requirements.txt
 
 # 5. Recupera .env del backup (ojo, en Windows el punto inicial no se oculta como en Unix)
-Copy-Item ~\MDA13_ML_backup\.env .\
+Copy-Item ~\OMDA14_ML_backup\.env .\
 
 # 6. Verifica
 python setup_check.py

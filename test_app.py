@@ -31,7 +31,7 @@ if sys.version_info >= (3, 10):
 else:
     st.error(
         f"Python {version} (need 3.10+). "
-        "Create a fresh env: `conda create -n mda13_ml python=3.12 -y`"
+        "Create a fresh env: `conda create -n omda14_ml python=3.12 -y`"
     )
 
 # ── 2. Dependencies ────────────────────────────────────────────────────────

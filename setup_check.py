@@ -145,9 +145,9 @@ def check_python() -> None:
         if IS_WIN:
             hint = "uninstall and reinstall Python 3.12 from python.org with the 'Add Python to PATH' checkbox"
         elif IS_MAC:
-            hint = "create a fresh env: conda create -n mda13_ml python=3.12 -y && conda activate mda13_ml"
+            hint = "create a fresh env: conda create -n omda14_ml python=3.12 -y && conda activate omda14_ml"
         else:
-            hint = "create a fresh env: conda create -n mda13_ml python=3.12 -y && conda activate mda13_ml"
+            hint = "create a fresh env: conda create -n omda14_ml python=3.12 -y && conda activate omda14_ml"
         fail(f"Python {version} (need 3.10+)", hint)
 
     # Conda / venv hint — surface if neither is active
@@ -155,12 +155,12 @@ def check_python() -> None:
         if IS_WIN:
             warn(
                 "no conda/venv environment active",
-                "open Anaconda Prompt, then `conda activate mda13_ml`. PowerShell needs `conda init powershell` once.",
+                "open Anaconda Prompt, then `conda activate omda14_ml`. PowerShell needs `conda init powershell` once.",
             )
         else:
             warn(
                 "no conda/venv environment active",
-                "`conda activate mda13_ml` (or activate your venv)",
+                "`conda activate omda14_ml` (or activate your venv)",
             )
 
 

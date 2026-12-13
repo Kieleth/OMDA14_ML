@@ -9,7 +9,7 @@ VS Code es el editor que vas a usar todo el taller. No necesitas dominarlo, solo
 VS Code trabaja por **carpetas** (no por archivos sueltos).
 
 - `File → Open Folder...` (en macOS también `Cmd+O`).
-- Selecciona la carpeta `MDA13_ML` que clonaste.
+- Selecciona la carpeta `OMDA14_ML` que clonaste.
 - Si te pregunta "¿confías en los autores?", di que sí.
 
 A partir de ahí, todo lo que está dentro de esa carpeta aparece en el panel izquierdo.
@@ -35,7 +35,7 @@ VS Code lleva una terminal dentro. Es donde vas a ejecutar `python`, `streamlit`
 - O atajo: `` Ctrl+` `` (Windows / Linux) o `` Cmd+` `` (macOS).
   > El acento grave `` ` `` está al lado de la tecla `1`, pulsando `Shift+ñ` o cerca según el layout.
 
-La terminal abre **dentro de la carpeta del proyecto**, así que `pwd` te muestra el path de `MDA13_ML`. Es la forma más cómoda de trabajar.
+La terminal abre **dentro de la carpeta del proyecto**, así que `pwd` te muestra el path de `OMDA14_ML`. Es la forma más cómoda de trabajar.
 
 Si no sabes manejarte en la terminal, lee [`TERMINAL_BASICS.md`](TERMINAL_BASICS.md) primero.
 
@@ -59,7 +59,7 @@ Es el buscador de comandos. Abre cualquier funcionalidad de VS Code escribiendo 
 
 Casos en los que lo vas a necesitar:
 
-- `Python: Select Interpreter` — para que VS Code use tu entorno `mda13_ml` (importante).
+- `Python: Select Interpreter` — para que VS Code use tu entorno `omda14_ml` (importante).
 - `Markdown: Open Preview` — para ver `ENUNCIADO.md` o `README.md` con formato.
 - `Terminal: Create New Terminal` — alternativa al atajo.
 
@@ -69,17 +69,17 @@ Si no recuerdas un atajo, ábrelo y escribe lo que quieres hacer en español o i
 
 ## 6. Seleccionar el intérprete de Python
 
-Después de instalar Anaconda y crear el entorno `mda13_ml`, VS Code tiene que saber **qué Python usar**.
+Después de instalar Anaconda y crear el entorno `omda14_ml`, VS Code tiene que saber **qué Python usar**.
 
 1. Abre el Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`).
 2. Escribe `Python: Select Interpreter`, Enter.
-3. En la lista, busca el que tiene `mda13_ml` en el nombre, algo como:
+3. En la lista, busca el que tiene `omda14_ml` en el nombre, algo como:
    ```
-   Python 3.12.x ('mda13_ml': conda)  /Users/.../miniconda3/envs/mda13_ml/bin/python
+   Python 3.12.x ('omda14_ml': conda)  /Users/.../miniconda3/envs/omda14_ml/bin/python
    ```
 4. Selecciónalo.
 
-Sabrás que está bien cuando, en la barra inferior derecha, leas algo como `Python 3.12.x ('mda13_ml')`.
+Sabrás que está bien cuando, en la barra inferior derecha, leas algo como `Python 3.12.x ('omda14_ml')`.
 
 Si el entorno no aparece, recarga VS Code (`Cmd+Shift+P` → `Developer: Reload Window`) o cierra y vuelve a abrir.
 
@@ -103,7 +103,7 @@ Cosas a saber:
 
 - **Ejecutar una celda**: pulsa `Shift+Enter` con el cursor en la celda. Avanza a la siguiente.
 - **Ejecutar y quedarte**: `Ctrl+Enter` (mac/win).
-- **Seleccionar el kernel**: arriba a la derecha del notebook, click en `Select Kernel`. Elige el de `mda13_ml`.
+- **Seleccionar el kernel**: arriba a la derecha del notebook, click en `Select Kernel`. Elige el de `omda14_ml`.
 - Si una celda se queda colgada o quieres reiniciar el estado: `Restart` arriba en la barra del notebook.
 
 Si las celdas no se ejecutan, revisa el kernel. Si todo está perdido, `Restart and Run All` empieza desde cero.
@@ -129,6 +129,6 @@ Si las celdas no se ejecutan, revisa el kernel. Si todo está perdido, `Restart 
 ## Si algo va raro
 
 - **Las extensiones se cargan despacio la primera vez**: paciencia los primeros 30 segundos al abrir el proyecto.
-- **VS Code no detecta el entorno**: cierra y reabre. Si sigue, verifica con `conda env list` en la terminal que `mda13_ml` existe.
+- **VS Code no detecta el entorno**: cierra y reabre. Si sigue, verifica con `conda env list` en la terminal que `omda14_ml` existe.
 - **El Python interpreter cambia solo**: a veces VS Code se confunde si tienes varios entornos. Re-selecciónalo con `Python: Select Interpreter`.
 - **El Markdown preview no aparece**: instala la extensión "Markdown All in One" (opcional, mejora la experiencia).
