@@ -2,7 +2,7 @@
 
 Taller práctico online de tres sesiones impartido por **Luis Guzmán** (ISDI, Master Data Analysis & AI). Construirás un dashboard en Streamlit que sirve cuatro modelos de ML clásicos sobre un dataset B2B sintético, y los compararás contra varios enfoques LLM. Al final tendrás criterio para decidir qué desplegarías en producción y por qué.
 
-**Fechas**: 16, 17 y 18 de diciembre, de 18:00 a 20:30 (hora de Madrid; el viernes hasta las 20:00), online por Zoom. Detalles en la sección _Las tres sesiones_ más abajo.
+**Fechas**: 16, 17 y 18 de diciembre, de 18:00 a 20:30 (hora de Madrid), online por Zoom. Detalles en la sección _Las tres sesiones_ más abajo.
 
 ---
 
@@ -95,7 +95,7 @@ Abre la carpeta `OMDA14_ML` en VS Code y abre [`PRE_CLASS_CHECKLIST.md`](PRE_CLA
 |---|---|---|
 | S1 | 16 dic (mié) | Streamlit + 4 modelos clásicos |
 | S2 | 17 dic (jue) | tres modos LLM sobre el dashboard |
-| S3 | 18 dic (vie) | comparación + ship-it (hasta 20:00) |
+| S3 | 18 dic (vie) | comparación + ship-it |
 
 Q&A es fluido durante toda la sesión. Resolvemos las dudas a medida que aparecen.
 
