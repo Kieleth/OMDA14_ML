@@ -263,10 +263,16 @@ def check_data_files() -> None:
         )
 
 
-def check_env_file() -> tuple[bool, str | None]:
+def check_env_file(skip_api: bool = False) -> tuple[bool, str | None]:
     section("5. Environment & API key")
     env_path = ROOT / ".env"
     if not env_path.exists():
+        if skip_api:
+            warn(
+                ".env file missing at project root (fine for now, the key comes in class)",
+                "create .env with: OPENAI_API_KEY=sk-... once Luis shares the key",
+            )
+            return False, None
         fail(
             ".env file missing at project root",
             "create .env with: OPENAI_API_KEY=sk-... (key shared by Luis)",
@@ -433,7 +439,7 @@ def main() -> int:
     check_imports()
     check_cli_tools()
     check_data_files()
-    env_ok, api_key = check_env_file()
+    env_ok, api_key = check_env_file(args.skip_api)
     if env_ok and api_key and not args.skip_api:
         check_api_ping(api_key)
     elif args.skip_api:
