@@ -81,7 +81,7 @@ Crea cuenta en https://github.com → Sign up. Si ya tienes, sigue al paso 4.
    Luis te pasa la URL en el chat de la clase.
 5. En VS Code: `File → Open Folder...`, selecciona `OMDA14_ML`.
 
-**Cómo sé que está bien**: en el panel izquierdo veo `data/`, `pre_class/`, `session1/`, `README.md`, etc.
+**Cómo sé que está bien**: en el panel izquierdo veo `data/`, `pre_class/`, `README.md`, etc. (La carpeta `session1/` aparece cuando ejecutes el notebook del paso 8.)
 
 ---
 
@@ -125,7 +125,7 @@ En VS Code, selecciona el intérprete: `Cmd+Shift+P` / `Ctrl+Shift+P` → `Pytho
 brew install libomp
 ```
 
-Si no tienes brew, instálalo desde https://brew.sh. **No es bloqueante**: el notebook cae a RandomForest si xgboost falla. Pierdes un par de puntos de AUC, no más.
+Si no tienes brew, instálalo desde https://brew.sh. **No es bloqueante**: el notebook cae a RandomForest si xgboost falla. En este dataset rinde parecido; solo verás probabilidades distintas a las de quien tenga xgboost. Si `setup_check.py` te avisa de xgboost en amarillo, puedes ignorarlo.
 
 **Cómo sé que está bien**:
 ```sh
@@ -214,7 +214,7 @@ Es el caso de Cañadata: contexto, datos, pregunta de negocio.
 - `pre_class/0_data_exploration.ipynb` — recorre la EDA del dataset Cañadata. Mira los `value_counts(dropna=False)` para ver el desorden plantado en los datos.
 - Las secciones `🚀 Si te quedas con ganas` al final de cada notebook tienen retos opcionales para los más motivados.
 
-**MDA12 invitees**:
+**Si no hiciste FitLife**:
 
 Si no hiciste el taller anterior (FitLife, GenAI conversacional), repásalo: [`Kieleth/omda14-fitlife-workshop`](https://github.com/Kieleth/omda14-fitlife-workshop). En S2 nos apoyamos en el patrón text-to-code que se enseñó allí. Cuenta como bonus, no esencial.
 
