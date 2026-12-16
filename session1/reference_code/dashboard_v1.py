@@ -69,6 +69,11 @@ CLF_INPUT_COLS = [
 REG_INPUT_COLS = [c for c in CLF_INPUT_COLS if c != "quoted_acv_eur"]
 
 
+def eur(x: float) -> str:
+    """Euros con punto de miles, a la española: 4.115 €."""
+    return f"{x:,.0f}".replace(",", ".") + " €"
+
+
 def build_X(lead: dict, columns: list[str], training_features: list[str]) -> pd.DataFrame:
     df = pd.DataFrame([{k: lead[k] for k in columns}])
     cat_cols = [c for c in ["industry", "country", "source"] if c in columns]
@@ -144,8 +149,8 @@ with col_reg:
     st.subheader("💰 Regresión (ACV)")
     X_reg = build_X(lead, REG_INPUT_COLS, regressor["feature_names"])
     acv_pred = float(np.exp(regressor["model"].predict(X_reg))[0])
-    st.metric("ACV predicho", f"{acv_pred:,.0f} €")
-    st.caption(f"cotizado real: `{lead['quoted_acv_eur']:,.0f} €`")
+    st.metric("ACV predicho", eur(acv_pred))
+    st.caption(f"cotizado real: `{eur(lead['quoted_acv_eur'])}`")
 
 with col_clu:
     st.subheader("🔮 Clustering")

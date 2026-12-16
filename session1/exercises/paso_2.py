@@ -10,6 +10,11 @@
 #   1. Regresión: predice el ACV cotizado del lead seleccionado.
 #   2. Clustering: dice a qué cluster pertenece el lead.
 #
+# ¿Para qué predecir un ACV que ya está cotizado? Aquí lo ves al
+# lado del real para poder juzgar al modelo. En el trabajo sirve
+# para un lead nuevo al que aún no se le ha dado precio, o para
+# detectar una cotización que se sale de lo habitual.
+#
 # El esqueleto del clasificador (paso_1) ya está rellenado.
 # Tú te encargas de los HUECOS de regresión y clustering.
 #
@@ -90,6 +95,11 @@ CLF_INPUT_COLS = [
 REG_INPUT_COLS = [c for c in CLF_INPUT_COLS if c != "quoted_acv_eur"]
 
 
+def eur(x: float) -> str:
+    """Euros con punto de miles, a la española: 4.115 €."""
+    return f"{x:,.0f}".replace(",", ".") + " €"
+
+
 def build_X(lead: dict, columns: list[str], training_features: list[str]) -> pd.DataFrame:
     df = pd.DataFrame([{k: lead[k] for k in columns}])
     cat_cols = [c for c in ["industry", "country", "source"] if c in columns]
@@ -140,26 +150,31 @@ with col_reg:
     X_reg = build_X(lead, REG_INPUT_COLS, regressor["feature_names"])
 
     # ── HUECO 2 ────────────────────────────────────────────
-    # El regressor predice en log space (el warm-up entrenó
+    # El regressor predice en log space (el notebook de pre-clase entrenó
     # con `np.log(y_reg)`). Para volver a euros:
     #   1. predicción_log = regressor["model"].predict(X_reg)
     #   2. acv_pred = np.exp(predicción_log)[0]
     # Concéntralo en una sola línea o dos.
     #
-    # PREGUNTA: si el modelo aprendió a predecir log(euros),
+    # PREGUNTA: si el modelo aprendió a predecir el logaritmo
+    # natural de los euros (np.log; en Excel es LN, no LOG),
     # ¿qué número devuelve `predict` para un contrato de
     # 5.000 €? ¿Y por qué se entrenó así? Pista: la mayoría de
     # los leads cotiza unos pocos miles y unos pocos pasan de
     # 40.000.
     #
-    # COMPROBACIÓN: el ACV predicho está en miles de euros y se
-    # parece al "cotizado real" de debajo. Si ves un número de
-    # una o dos cifras (8 €, 9 €, 10 €), falta el np.exp.
+    # COMPROBACIÓN: compara el ACV predicho con el "cotizado
+    # real" de debajo. Tienen que ser del mismo orden: miles de
+    # euros. No esperes que coincidan: el notebook mide un error
+    # medio de unos 2.000 € (búscalo allí: "MAE"), y en los
+    # contratos grandes falla más. Si el predicho no llega a
+    # 20 €, falta el np.exp. Sin un dato real al lado con el que
+    # comparar, ese fallo no se ve.
     # ──────────────────────────────────────────────────────
     acv_pred = ___
 
-    st.metric("ACV predicho", f"{acv_pred:,.0f} €")
-    st.caption(f"cotizado real: `{lead['quoted_acv_eur']:,.0f} €`")
+    st.metric("ACV predicho", eur(acv_pred))
+    st.caption(f"cotizado real: `{eur(lead['quoted_acv_eur'])}`")
 
 # ── Clustering (NUEVO) ─────────────────────────────────────
 with col_clu:
@@ -176,13 +191,18 @@ with col_clu:
     #   1. X_scaled = clusterer["scaler"].transform(X_clu)
     #   2. cluster_id = clusterer["model"].predict(X_scaled)[0]
     #
-    # PREGUNTA: KMeans agrupa por distancia. `company_size` va
-    # de unos pocos empleados a miles; `n_meetings`, de 0 a 15.
-    # Sin escalar, ¿qué columna manda en la distancia?
+    # PREGUNTA: KMeans agrupa por distancia, y aprendió con las
+    # columnas ya escaladas: en esa escala una empresa de tamaño
+    # medio vale 0 y casi todas caen entre -3 y 3. Si le pasas
+    # `company_size = 24` tal cual, sin escalar, ¿cómo de grande
+    # le parece esa empresa? ¿Con qué grupo la va a juntar?
     #
-    # COMPROBACIÓN: cambia de lead unas cuantas veces. Tienen que
-    # aparecer los tres clusters: #0, #1 y #2 (el lead L0407 es
-    # del #1). Si el #1 no sale nunca, te has saltado el scaler.
+    # COMPROBACIÓN: tienen que aparecer los tres clusters. Prueba
+    # L0140 (#2), L0407 (#1) y L0586 (#0). Que el número cambie
+    # de un lead a otro NO basta: sin el scaler también cambia
+    # entre #0 y #2. Lo que delata el fallo es que el #1 no sale
+    # nunca. Y no esperes que cada cluster sea un arquetipo: a
+    # KMeans nadie le dijo qué grupos buscar.
     # ──────────────────────────────────────────────────────
     cluster_id = ___
 

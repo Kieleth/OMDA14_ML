@@ -35,6 +35,22 @@
 # Lo que importa no es teclear la línea: es saber de dónde sale
 # y cómo sabrías que está mal.
 #
+# El error rojo va bajando de hueco en hueco. Mientras quede
+# alguno por rellenar verás un error: es el siguiente hueco,
+# no algo que hayas roto.
+#
+# ── Tres palabras que vas a ver en pantalla ────────────────
+#
+# Los datos son sintéticos. Cada lead se generó a partir de uno
+# de tres perfiles, su "arquetipo plantado":
+#
+#   quick_mover   empresa pequeña que decide rápido
+#   strategic     empresa grande, ciclo largo, muchas reuniones
+#   tire_kicker   viene a mirar y casi nunca compra
+#
+# Esa etiqueta no la ve ningún modelo. Está para que tú puedas
+# comprobar después si el modelo acierta.
+#
 # ── Cómo ejecutar ──────────────────────────────────────────
 #
 # Desde la raíz del proyecto OMDA14_ML:
@@ -66,16 +82,13 @@ st.set_page_config(page_title="Cañadata — paso 1", page_icon="🎯", layout="
 
 @st.cache_data
 def load_data() -> pd.DataFrame:
-    """Carga el dataset Cañadata limpio (el que produjo el warm-up)."""
+    """Carga el dataset Cañadata limpio (el que produjo el notebook de pre-clase)."""
     return pd.read_csv(ROOT / "data" / "canadata_leads_clean.csv")
 
 
 @st.cache_resource
 def load_classifier() -> dict:
-    """Carga el clasificador que entrenaste en el warm-up.
-
-    Devuelve un dict con: 'model', 'feature_names', 'kind'.
-    """
+    """Carga el clasificador que entrenaste en el notebook de pre-clase."""
     # ── HUECO 1 ────────────────────────────────────────────
     # Usa joblib.load(...) para cargar el archivo:
     #     ROOT / "session1" / "models" / "classifier.pkl"
@@ -86,7 +99,8 @@ def load_classifier() -> dict:
     # PREGUNTA: ¿qué hay dentro de ese archivo? Búscalo en
     # pre_class/1_classical_models.ipynb: la celda de
     # clasificación acaba con un joblib.dump(...). Lo que se
-    # guardó allí es lo que recibes aquí.
+    # guardó allí es lo que recibes aquí. No es solo el modelo:
+    # ¿para qué crees que se guardó cada una de las otras cosas?
     #
     # COMPROBACIÓN: al recargar aparece el título y, debajo,
     # "clasificador: `xgboost`" o "`random_forest`" con 25
@@ -100,6 +114,11 @@ def load_classifier() -> dict:
 # El modelo se entrenó con un X one-hot encoded. Para predecir
 # sobre UN lead, tenemos que reconstruir ese mismo formato.
 # Esto NO es un hueco — léelo y entiende qué hace.
+#
+# PREGUNTA: un lead tiene 10 campos de entrada y el modelo
+# espera 25 columnas. ¿De dónde salen las otras 15? ¿Y qué le
+# pasa a un lead de un país que el modelo no vio al entrenar?
+# (Pista: mira get_dummies y la última línea, el reindex.)
 
 CLF_INPUT_COLS = [
     "industry", "company_size", "country", "source", "demo_requested",
@@ -172,11 +191,12 @@ with col_pred:
     # el del modelo. ¿Y por qué pedimos una probabilidad y no
     # directamente un sí o un no?
     #
-    # COMPROBACIÓN: `proba` está entre 0 y 1 y cambia al cambiar
-    # de lead. Busca uno cuyo arquetipo plantado sea
-    # `tire_kicker` (se ve abajo a la derecha; por ejemplo
-    # L0586): casi todos salen muy por debajo del 50%. Si te sale
-    # siempre el mismo número, o uno mayor que 1, revisa el hueco.
+    # COMPROBACIÓN: en pantalla verás un porcentaje que cambia al
+    # cambiar de lead. Busca un `tire_kicker` (el arquetipo se ve
+    # abajo a la derecha; por ejemplo L0586): casi todos salen
+    # muy por debajo del 50%. Si solo ves 0,0% y 100,0%, has
+    # usado `predict` en vez de `predict_proba`: no da error,
+    # pero ya ha decidido por ti.
     # ──────────────────────────────────────────────────────
     proba = ___
 
@@ -202,9 +222,13 @@ with st.expander("¿Qué features pesan más en el clasificador?"):
     importances = pd.Series(clf_model.feature_importances_, index=clf_features)
     top10 = importances.sort_values(ascending=False).head(10)
     st.bar_chart(top10)
+    st.dataframe(top10.rename("importancia").round(3))
     st.caption(
         "Top 10 por `feature_importances_`. Cuanto más alta la barra, "
-        "más usa el modelo esa feature para decidir. Las dummies de "
+        "más usa el modelo esa feature para decidir. Ojo: el gráfico "
+        "ordena las barras por nombre, no de mayor a menor; la tabla sí "
+        "va de mayor a menor. La importancia dice cuánto mira el modelo "
+        "una columna, no en qué sentido empuja. Las dummies de "
         "`industry`/`country`/`source` aparecen separadas por valor."
     )
 

@@ -17,6 +17,9 @@
 # que no habías usado. Lo leemos juntos, hueco a hueco. Igual
 # que antes: PREGUNTA, rellenar, COMPROBACIÓN.
 #
+# Hasta que rellenes el HUECO 6 verás un error rojo al final de
+# la página. Es el hueco que aún falta, no algo que hayas roto.
+#
 # ── Huecos ──────────────────────────────────────────────────
 #
 # SEIS huecos marcados con `___`:
@@ -95,6 +98,11 @@ CLF_INPUT_COLS = [
 REG_INPUT_COLS = [c for c in CLF_INPUT_COLS if c != "quoted_acv_eur"]
 
 
+def eur(x: float) -> str:
+    """Euros con punto de miles, a la española: 4.115 €."""
+    return f"{x:,.0f}".replace(",", ".") + " €"
+
+
 def build_X(lead: dict, columns: list[str], training_features: list[str]) -> pd.DataFrame:
     df = pd.DataFrame([{k: lead[k] for k in columns}])
     cat_cols = [c for c in ["industry", "country", "source"] if c in columns]
@@ -146,8 +154,8 @@ with col_reg:
     st.subheader("💰 Regresión (ACV)")
     X_reg = build_X(lead, REG_INPUT_COLS, regressor["feature_names"])
     acv_pred = np.exp(regressor["model"].predict(X_reg))[0]
-    st.metric("ACV predicho", f"{acv_pred:,.0f} €")
-    st.caption(f"cotizado real: `{lead['quoted_acv_eur']:,.0f} €`")
+    st.metric("ACV predicho", eur(acv_pred))
+    st.caption(f"cotizado real: `{eur(lead['quoted_acv_eur'])}`")
 
 with col_clu:
     st.subheader("🔮 Clustering")
@@ -158,6 +166,10 @@ with col_clu:
     st.caption(f"arquetipo plantado: `{lead['lead_segment_truth']}`")
 
 # ── Series temporales (NUEVO) ──────────────────────────────
+#
+# Qué cuenta la serie: para cada mes, cuántos de los leads que
+# ENTRARON ese mes (signup_date) acabaron firmando. No es el mes
+# de la firma: es el mes de entrada de los leads que firmaron.
 st.divider()
 st.subheader("📈 Histórico de conversiones + forecast")
 
@@ -166,8 +178,10 @@ st.subheader("📈 Histórico de conversiones + forecast")
 # index de fechas mensuales y valores = nº de conversiones.
 #   ts["history"]
 #
-# COMPROBACIÓN: son 24 valores, uno por mes, de enero de 2024 a
-# diciembre de 2025. El último es el más alto de la serie.
+# COMPROBACIÓN (la podrás hacer cuando esté el HUECO 5, que es
+# cuando se pinta la gráfica): la línea gris de debajo dirá
+# "Historia: 24 meses", de enero de 2024 a diciembre de 2025, y
+# el último mes es el más alto de la serie.
 # ──────────────────────────────────────────────────────────
 history: pd.Series = ___
 
@@ -180,6 +194,9 @@ ts_model = ___
 # Estos dos pasos están pre-rellenados — son mecánicos y no son la lección.
 # `fc` es el DataFrame completo que devuelve Prophet, con columnas
 # ds, yhat, yhat_lower, yhat_upper, trend, ...
+# Son nombres de Prophet: `ds` es la fecha, `yhat` la predicción
+# central y `yhat_lower` / `yhat_upper` los bordes de su margen.
+# `freq="MS"` quiere decir "un dato por mes".
 future = ts_model.make_future_dataframe(periods=forecast_months, freq="MS")
 fc = ts_model.predict(future)
 
@@ -231,6 +248,13 @@ st.caption(
     f"Total proyectado: {forecast.sum():.0f} conversiones · "
     f"MAPE en hold-out: {ts.get('validation_mape', 0):.1f}%"
 )
+st.caption(
+    "MAPE en hold-out: el notebook apartó los 3 últimos meses, entrenó "
+    "sin ellos, los predijo y midió cuánto falló de media, en porcentaje. "
+    "Tres meses son pocos: tómalo como una pista."
+)
+with st.expander("Ver el forecast mes a mes"):
+    st.dataframe(forecast.round(1).rename("conversiones previstas"))
 
 # ── La banda de incertidumbre ─────────────────────────────
 #
@@ -278,7 +302,9 @@ fig.add_trace(go.Scatter(
 #   ))
 #
 # Ojo si copias la pista: la traza va pegada al margen izquierdo,
-# sin espacios delante de `fig.add_trace`.
+# sin espacios delante de `fig.add_trace`. Si la descomentas con
+# Cmd+/ o Ctrl+/ quedan dos espacios delante de cada línea y
+# Python da IndentationError: bórralos.
 #
 # PREGUNTA: "banda al 80%" quiere decir que el modelo espera que
 # el valor real caiga dentro 8 de cada 10 meses. Antes de mover
@@ -286,19 +312,26 @@ fig.add_trace(go.Scatter(
 # 1 mes?
 #
 # COMPROBACIÓN: aparece una franja naranja alrededor del
-# forecast. Pon el slider en 1 y luego en 12 y compara la anchura
-# de la franja al principio y al final.
+# forecast. Debajo del gráfico tienes su anchura en el primer mes
+# y en el último. Pon el slider en 1 y luego en 12 y compáralas.
+# ¿Has acertado la apuesta?
 # ──────────────────────────────────────────────────────────
 ___
 
 st.plotly_chart(fig, use_container_width=True)
+ancho = yhat_upper - yhat_lower
+st.caption(
+    f"Anchura de la banda: {ancho.iloc[0]:.1f} conversiones en el primer "
+    f"mes del forecast y {ancho.iloc[-1]:.1f} en el último. Los bordes se "
+    "calculan por muestreo: bailan unas décimas cada vez que recargas."
+)
 st.caption(
     "La banda dice entre qué valores espera el modelo que caiga cada "
     "mes, 8 de cada 10 veces. Compara su anchura con el slider en 1 y "
-    "en 12 meses: en esta serie apenas cambia. Una banda que no se "
-    "ensancha al alejarte no es una garantía: puede que el modelo esté "
-    "demasiado seguro de la tendencia. Se comprueba mirando si los "
-    "meses que ya conocemos caen dentro de ella."
+    "en 12 meses. Si una banda no se ensancha al alejarte, no es una "
+    "garantía: puede que el modelo esté demasiado seguro de la "
+    "tendencia. Se comprueba mirando si los meses que ya conocemos caen "
+    "dentro de ella (es el primer reto 🚀 de abajo)."
 )
 
 st.divider()
