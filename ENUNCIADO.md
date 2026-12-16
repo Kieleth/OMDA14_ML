@@ -67,7 +67,7 @@ Tabla principal. 700 filas, una por lead. (Hay además un `canadata_holdout.csv`
 | Clasificación | `converted` | xgboost / RandomForest |
 | Regresión | `quoted_acv_eur` | RandomForest sobre log-target |
 | Clustering | recuperar `lead_segment_truth` | KMeans (k=3) + StandardScaler |
-| Series temporales | conversiones mensuales | SARIMAX(1,1,1)(1,1,1,12) |
+| Series temporales | conversiones mensuales | Prophet (SARIMAX como comparación) |
 
 `company_description` está pensada para el modo LLM zero-shot. El clásico usa las features estructuradas; el LLM se las apaña con el texto.
 

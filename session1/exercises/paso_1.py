@@ -164,7 +164,7 @@ with col_pred:
 
 # ── ¿Qué pesa más para el clasificador? ────────────────────
 #
-# El RandomForest aprende solo qué features importan. Si una feature
+# El modelo (xgboost por defecto) aprende solo qué features importan. Si una feature
 # que TÚ creías clave no aparece en el top, o si algo raro está arriba,
 # vuelve a mirar los datos. La importancia es una pista, no un veredicto.
 with st.expander("¿Qué features pesan más en el clasificador?"):
