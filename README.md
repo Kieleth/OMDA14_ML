@@ -101,11 +101,13 @@ Q&A es fluido durante toda la sesión. Resolvemos las dudas a medida que aparece
 
 ### Cadencia por sesión
 
-Cada sesión se divide en tres bloques con la misma forma:
+Cada sesión tiene varios ejercicios con huecos. Los trabajamos juntos, hueco a hueco:
 
-1. **Juntos** — yo escribo código, tú lo escribes a la vez. Huecos pequeños.
-2. **Reto guiado** — huecos más grandes, te dejo intentarlo, paso por las pantallas explicando.
-3. **Final independiente** — terminas tú, yo aparezco si me llamas, y al final enseño cómo debería quedar.
+1. **Antes de rellenar**: leemos el comentario y razonamos qué hace falta y por qué.
+2. **Rellenar**: con la pista que cada hueco tiene encima.
+3. **Comprobar**: miramos el resultado y decidimos si tiene sentido. Algunos huecos, mal rellenados, no dan error: solo enseñan un número equivocado.
+
+Lo que importa no es teclear la línea: es saber de dónde sale y cómo notarías que está mal. Al final de cada sesión enseño cómo queda el ejercicio completo.
 
 Cada ejercicio termina con una sección `🚀 Si te quedas con ganas` con retos opcionales para los más motivados.
 
