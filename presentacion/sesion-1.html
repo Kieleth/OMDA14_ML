@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMDA14 · Sesión 1 · Las herramientas</title>
+<style>
+  :root { --bg:#0f1720; --fg:#e8edf2; --muted:#93a1b0; --accent:#f5a623; --blue:#5aa9e6; --card:#18232f; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .slide { display:none; height:100vh; padding:6vh 8vw; flex-direction:column; justify-content:center; }
+  .slide.active { display:flex; }
+  h1 { font-size:clamp(2rem,5vw,3.6rem); margin:0 0 .4em; line-height:1.1; }
+  h2 { font-size:clamp(1.6rem,3.6vw,2.6rem); margin:0 0 .8em; color:var(--accent); }
+  p, li, td, th { font-size:clamp(1rem,2vw,1.45rem); line-height:1.5; }
+  .muted { color:var(--muted); }
+  .big { font-size:clamp(1.3rem,3vw,2.2rem); line-height:1.35; }
+  ul { padding-left:1.2em; } li { margin:.35em 0; }
+  code { background:var(--card); padding:.1em .35em; border-radius:4px; font-size:.9em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2em; }
+  .card { background:var(--card); border-radius:10px; padding:1em 1.2em; }
+  .card h3 { margin:.1em 0 .4em; color:var(--blue); font-size:clamp(1.1rem,2.2vw,1.6rem); }
+  .card p { margin:0; font-size:clamp(.95rem,1.7vw,1.2rem); }
+  .today { outline:2px solid var(--accent); }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:.45em .7em; border-bottom:1px solid #2a3846; }
+  th { color:var(--muted); font-weight:600; }
+  .timeline { display:flex; gap:.8em; flex-wrap:wrap; }
+  .timeline .card { flex:1 1 180px; }
+  .time { color:var(--accent); font-weight:700; }
+  footer { position:fixed; bottom:2vh; right:3vw; color:var(--muted); font-size:.9rem; }
+  .hint { position:fixed; bottom:2vh; left:3vw; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+
+<section class="slide active">
+  <p class="muted">OMDA14 · Taller AI Engineering · 16 de diciembre</p>
+  <h1>Sesión 1<br>Las herramientas</h1>
+  <p class="big">Hoy construimos las cuatro herramientas que mañana usará el LLM.</p>
+</section>
+
+<section class="slide">
+  <h2>El caso: Cañadata</h2>
+  <p class="big">Una empresa SaaS B2B (ficticia) recibe leads por 5 canales: orgánico, pago, referidos, conferencias y outbound.</p>
+  <p class="big">La pregunta de negocio:</p>
+  <p class="big"><strong>¿Cómo de bien podemos predecir qué leads van a convertir, y qué nos cuesta cada enfoque?</strong></p>
+</section>
+
+<section class="slide">
+  <h2>Tres enfoques, tres días</h2>
+  <div class="grid">
+    <div class="card today"><h3>1 · ML clásico</h3><p>Modelos entrenados con nuestros datos. Hoy.</p></div>
+    <div class="card"><h3>2 · LLM solo</h3><p>Le preguntamos al modelo de lenguaje directamente. Mañana.</p></div>
+    <div class="card"><h3>3 · LLM + herramientas</h3><p>El LLM decide cuándo llamar a nuestros modelos. Mañana y el viernes.</p></div>
+  </div>
+  <p class="muted">El viernes comparamos calidad y coste, y das tu veredicto.</p>
+</section>
+
+<section class="slide">
+  <h2>Por qué empezamos por aquí</h2>
+  <p class="big">Un LLM solo se inventa los números.</p>
+  <p class="big">Para hacer ML de verdad necesita <strong>herramientas</strong> que sepa cuándo usar.</p>
+  <p class="big">Hoy las usas tú a mano, para saber qué entra y qué sale de cada una. Mañana se las damos al LLM.</p>
+</section>
+
+<section class="slide">
+  <h2>Las cuatro herramientas</h2>
+  <table>
+    <tr><th>Herramienta</th><th>Entra</th><th>Sale</th><th>Ojo con</th></tr>
+    <tr><td>Clasificador</td><td>un lead</td><td>P(convertir)</td><td>mismas columnas que en el entrenamiento</td></tr>
+    <tr><td>Regresor</td><td>un lead</td><td>ACV en euros</td><td>aprendió en log, hay que deshacerlo</td></tr>
+    <tr><td>Clustering</td><td>un lead</td><td>a qué grupo pertenece</td><td>escalar antes de predecir</td></tr>
+    <tr><td>Forecast</td><td>nº de meses</td><td>conversiones futuras</td><td>es un cono, no una línea</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>El plan de hoy</h2>
+  <div class="timeline">
+    <div class="card"><p class="time">Juntos</p><h3>paso_1</h3><p>Clasificador servido en Streamlit. Yo escribo, tú escribes a la vez.</p></div>
+    <div class="card"><p class="time">Reto guiado</p><h3>paso_2</h3><p>Añades regresión y clustering. Lo intentas tú, yo paso por las pantallas.</p></div>
+    <div class="card"><p class="time">Final independiente</p><h3>paso_3</h3><p>Series temporales y el cono de incertidumbre. Me llamas si te atascas.</p></div>
+  </div>
+  <p class="muted">Al final enseño cómo debería quedar: <code>dashboard_v1.py</code></p>
+</section>
+
+<section class="slide">
+  <h2>Antes de empezar</h2>
+  <ul>
+    <li><code>git fetch</code> y <code>git checkout session-1</code></li>
+    <li><code>python setup_check.py --skip-api</code> (el aviso de <code>.env</code> es normal hoy)</li>
+    <li>¿No tienes <code>session1/models/</code>? Ejecuta <code>pre_class/1_classical_models.ipynb</code> entero</li>
+    <li><code>streamlit run session1/exercises/paso_1.py</code></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Lo que te llevas</h2>
+  <ul>
+    <li>Un dashboard con 4 modelos: eliges un lead y ves su probabilidad, su ACV, su grupo y el forecast.</li>
+    <li>El contrato de cada herramienta: qué entra, qué sale y qué supuestos esconde.</li>
+    <li>La base de mañana: el LLM llamará a estas mismas funciones.</li>
+  </ul>
+  <p class="muted">Para esta noche: crea <code>.env</code> con la key de clase y pasa <code>setup_check.py</code> sin <code>--skip-api</code>.</p>
+</section>
+
+<footer id="counter"></footer>
+<div class="hint">← → o espacio para avanzar</div>
+
+<script>
+  var slides = document.querySelectorAll(".slide");
+  var current = 0;
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    for (var i = 0; i < slides.length; i++) { slides[i].classList.toggle("active", i === current); }
+    document.getElementById("counter").textContent = (current + 1) + " / " + slides.length;
+    location.hash = current + 1;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { show(current + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { show(current - 1); }
+    if (e.key === "Home") { show(0); }
+    if (e.key === "End") { show(slides.length - 1); }
+  });
+  document.addEventListener("click", function (e) {
+    if (e.clientX > window.innerWidth / 2) { show(current + 1); } else { show(current - 1); }
+  });
+  var start = parseInt(location.hash.replace("#", ""), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
