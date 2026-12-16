@@ -38,7 +38,9 @@ El taller compara los tres en cuatro tareas distintas (clasificación, regresió
 
 ### `data/canadata_leads.csv`
 
-Tabla principal. 700 filas, una por lead. (Hay además un `canadata_holdout.csv` de 100 filas que se reserva para la comparación LLM-vs-clásico.)
+Tabla principal. Unas 700 filas, una por lead (728 en bruto, con suciedad plantada). (Hay además un `canadata_holdout.csv` de 100 filas que se reserva para más adelante.)
+
+> **Nota**: el notebook de pre-clase (`pre_class/1_classical_models.ipynb`) limpia este fichero y produce `data/canadata_leads_clean.csv` (697 filas). **Es el fichero que cargan todos los `paso_*.py`.**
 
 | Columna | Descripción |
 |---------|-------------|
@@ -58,7 +60,17 @@ Tabla principal. 700 filas, una por lead. (Hay además un `canadata_holdout.csv`
 | `company_description` | Descripción libre en español de la empresa |
 | `converted` | **Target binario**: ¿firmó contrato? |
 | `converted_within_days` | Días hasta firmar (NULL si no firmó) |
-| `lead_segment_truth` | **Verdad oculta**: arquetipo plantado por el generador. Solo para evaluar clustering — NO uses esta columna como feature. |
+| `lead_segment_truth` | **Verdad oculta**: arquetipo plantado por el generador. Solo para evaluar — NO uses esta columna como feature. Ningún modelo la ve. |
+
+Los datos son sintéticos. Cada lead se generó a partir de uno de tres perfiles, su **arquetipo plantado**:
+
+| Arquetipo | Perfil |
+|---|---|
+| `quick_mover` | Empresa pequeña que decide rápido |
+| `strategic` | Empresa grande, ciclo largo, muchas reuniones |
+| `tire_kicker` | Viene a mirar y casi nunca compra |
+
+Las apps del taller enseñan el arquetipo de cada lead para que puedas comprobar si un modelo acierta.
 
 ### Las cuatro tareas de ML sobre los mismos datos
 

@@ -176,7 +176,7 @@ brew install libomp
 
 Si no tienes Homebrew, instala desde https://brew.sh (es el gestor de paquetes estándar de macOS).
 
-> No bloqueante: el notebook de homework cae automáticamente a `RandomForestClassifier` si xgboost no funciona. El taller corre igual, pero con xgboost recuperas un par de puntos de AUC.
+> No bloqueante: el notebook de pre-clase cae automáticamente a `RandomForestClassifier` si xgboost no funciona. El taller corre igual. Tus probabilidades no coincidirán con las de quien tenga xgboost, y las dos son correctas: en este dataset los dos modelos rinden parecido.
 
 En **Windows y Linux** xgboost funciona sin pasos extra.
 

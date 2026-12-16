@@ -63,7 +63,7 @@ Si funciona, perfecto.
 
 **Si en Apple Silicon (M1/M2/M3) el `brew install libomp` deja un Cellar vacío** o `brew --prefix libomp` apunta a una ruta que no contiene la librería: es un bug intermitente de algunas instalaciones de Homebrew con xgboost. **No te pelees con esto durante el taller**.
 
-**Salida fácil**: ignóralo. El notebook de homework tiene fallback automático a `RandomForestClassifier`. La diferencia es ~2 puntos de ROC-AUC (xgb ~0.86 vs RF ~0.84). Para el taller es indistinguible — todos los gates pasan, todas las comparaciones funcionan, la narrativa LLM-vs-clásico no cambia.
+**Salida fácil**: ignóralo. El notebook de pre-clase tiene fallback automático a `RandomForestClassifier`. En este dataset los dos modelos rinden parecido (AUC en torno a 0,8) y el taller funciona igual. Lo único que cambia es que tus probabilidades no coincidirán con las de quien tenga xgboost.
 
 Si quieres arreglarlo después de la clase: prueba `brew reinstall libomp`, o instala xgboost con conda (`conda install -c conda-forge xgboost` en lugar de pip), o usa Linux/WSL.
 
