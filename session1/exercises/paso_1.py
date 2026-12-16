@@ -24,6 +24,17 @@
 # Hay DOS huecos marcados con `___`. Tu trabajo es rellenarlos.
 # Las pistas están en los comentarios justo encima.
 #
+# ── Cómo trabajamos cada hueco ─────────────────────────────
+#
+#   1. Lee el comentario: qué entra y qué tiene que salir.
+#   2. Responde a la PREGUNTA antes de escribir nada.
+#   3. Rellena el hueco.
+#   4. Haz la COMPROBACIÓN. Si no se cumple, el hueco está mal
+#      aunque la app no dé ningún error.
+#
+# Lo que importa no es teclear la línea: es saber de dónde sale
+# y cómo sabrías que está mal.
+#
 # ── Cómo ejecutar ──────────────────────────────────────────
 #
 # Desde la raíz del proyecto OMDA14_ML:
@@ -71,6 +82,15 @@ def load_classifier() -> dict:
     #
     # Ejemplo de uso:
     #     joblib.load("ruta/al/archivo.pkl")
+    #
+    # PREGUNTA: ¿qué hay dentro de ese archivo? Búscalo en
+    # pre_class/1_classical_models.ipynb: la celda de
+    # clasificación acaba con un joblib.dump(...). Lo que se
+    # guardó allí es lo que recibes aquí.
+    #
+    # COMPROBACIÓN: al recargar aparece el título y, debajo,
+    # "clasificador: `xgboost`" o "`random_forest`" con 25
+    # features. El error baja al HUECO 2.
     # ──────────────────────────────────────────────────────
     return ___
 
@@ -146,6 +166,17 @@ with col_pred:
     # probabilidad de SÍ convertir.
     #
     # Quédate con la probabilidad de convertir: [0, 1].
+    #
+    # PREGUNTA: mira los datos del lead a la izquierda. De 0 a
+    # 100, ¿tú dirías que firma? Apunta tu número antes de ver
+    # el del modelo. ¿Y por qué pedimos una probabilidad y no
+    # directamente un sí o un no?
+    #
+    # COMPROBACIÓN: `proba` está entre 0 y 1 y cambia al cambiar
+    # de lead. Busca uno cuyo arquetipo plantado sea
+    # `tire_kicker` (se ve abajo a la derecha; por ejemplo
+    # L0586): casi todos salen muy por debajo del 50%. Si te sale
+    # siempre el mismo número, o uno mayor que 1, revisa el hueco.
     # ──────────────────────────────────────────────────────
     proba = ___
 

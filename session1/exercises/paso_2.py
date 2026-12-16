@@ -2,7 +2,7 @@
 # paso_2.py — Añade regresión y clustering al dashboard
 # ============================================================
 #
-# ── Reto ────────────────────────────────────────────────────
+# ── Qué construyes ──────────────────────────────────────────
 #
 # Ya tienes el clasificador funcionando del paso_1. Ahora vas
 # a añadir DOS paneles más al mismo dashboard:
@@ -22,6 +22,15 @@
 #   - HUECO 3: cargar el clusterer.pkl
 #   - HUECO 4: predecir el cluster (recuerda: hay que escalar
 #     primero con el StandardScaler que viene en el pkl).
+#
+# Igual que en paso_1: lee el comentario, responde a la
+# PREGUNTA, rellena y haz la COMPROBACIÓN. Los huecos 2 y 4
+# tienen trampa: si los rellenas mal la app NO da error,
+# enseña un número equivocado. La comprobación es lo único
+# que te avisa.
+#
+# Hasta que no estén los huecos 1 y 3 la app no pinta nada,
+# ni el título: los modelos se cargan antes que todo lo demás.
 #
 # ── Cómo ejecutar ──────────────────────────────────────────
 #
@@ -136,6 +145,16 @@ with col_reg:
     #   1. predicción_log = regressor["model"].predict(X_reg)
     #   2. acv_pred = np.exp(predicción_log)[0]
     # Concéntralo en una sola línea o dos.
+    #
+    # PREGUNTA: si el modelo aprendió a predecir log(euros),
+    # ¿qué número devuelve `predict` para un contrato de
+    # 5.000 €? ¿Y por qué se entrenó así? Pista: la mayoría de
+    # los leads cotiza unos pocos miles y unos pocos pasan de
+    # 40.000.
+    #
+    # COMPROBACIÓN: el ACV predicho está en miles de euros y se
+    # parece al "cotizado real" de debajo. Si ves un número de
+    # una o dos cifras (8 €, 9 €, 10 €), falta el np.exp.
     # ──────────────────────────────────────────────────────
     acv_pred = ___
 
@@ -156,6 +175,14 @@ with col_clu:
     # Para predecir el cluster de UN lead:
     #   1. X_scaled = clusterer["scaler"].transform(X_clu)
     #   2. cluster_id = clusterer["model"].predict(X_scaled)[0]
+    #
+    # PREGUNTA: KMeans agrupa por distancia. `company_size` va
+    # de unos pocos empleados a miles; `n_meetings`, de 0 a 15.
+    # Sin escalar, ¿qué columna manda en la distancia?
+    #
+    # COMPROBACIÓN: cambia de lead unas cuantas veces. Tienen que
+    # aparecer los tres clusters: #0, #1 y #2 (el lead L0407 es
+    # del #1). Si el #1 no sale nunca, te has saltado el scaler.
     # ──────────────────────────────────────────────────────
     cluster_id = ___
 

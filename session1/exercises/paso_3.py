@@ -2,7 +2,7 @@
 # paso_3.py — Cierra el dashboard con series temporales
 # ============================================================
 #
-# ── Reto ────────────────────────────────────────────────────
+# ── Qué construyes ──────────────────────────────────────────
 #
 # Tienes el dashboard del paso_2 con 3 paneles (clasificación,
 # regresión, clustering). Falta el cuarto: series temporales.
@@ -13,9 +13,9 @@
 #   2. Un forecast para los próximos N meses, con N controlado
 #      por un slider.
 #
-# Esta es la parte INDEPENDIENTE de la sesión: prácticamente
-# todo es nuevo. Yo paso a echar un cable cuando me llames y
-# al final enseño cómo debería quedar.
+# Casi todo es nuevo: una serie temporal y un modelo (Prophet)
+# que no habías usado. Lo leemos juntos, hueco a hueco. Igual
+# que antes: PREGUNTA, rellenar, COMPROBACIÓN.
 #
 # ── Huecos ──────────────────────────────────────────────────
 #
@@ -25,7 +25,7 @@
 #   - HUECO 3: extraer el modelo Prophet del pkl
 #   - HUECO 4: extraer la serie de forecast (sólo yhat) del DataFrame fc
 #   - HUECO 5: el bridge para que histórico y forecast conecten visualmente
-#   - HUECO 6: el cono de incertidumbre (banda yhat_lower / yhat_upper en plotly)
+#   - HUECO 6: la banda de incertidumbre (yhat_lower / yhat_upper en plotly)
 #
 # ── Cómo ejecutar ──────────────────────────────────────────
 #
@@ -75,6 +75,12 @@ def load_timeseries() -> dict:
     # El pkl tiene tres cosas: 'model' (Prophet ya entrenado),
     # 'history' (pd.Series con la historia mensual) y
     # 'validation_mape' (MAPE en hold-out de los últimos 3 meses).
+    #
+    # PREGUNTA: ¿por qué se guardó la historia junto al modelo?
+    # ¿Qué tendrías que hacer en el dashboard si no estuviera?
+    #
+    # COMPROBACIÓN: al recargar vuelven a verse los tres paneles
+    # del paso_2 y el error baja al HUECO 2.
     # ──────────────────────────────────────────────────────
     return ___
 
@@ -159,6 +165,9 @@ st.subheader("📈 Histórico de conversiones + forecast")
 # Saca la historia mensual del pkl. Es una pd.Series con
 # index de fechas mensuales y valores = nº de conversiones.
 #   ts["history"]
+#
+# COMPROBACIÓN: son 24 valores, uno por mes, de enero de 2024 a
+# diciembre de 2025. El último es el más alto de la serie.
 # ──────────────────────────────────────────────────────────
 history: pd.Series = ___
 
@@ -180,6 +189,16 @@ fc = ts_model.predict(future)
 #
 # Pista — UNA LÍNEA:
 #   forecast = fc.set_index("ds")["yhat"].iloc[-forecast_months:]
+#
+# PREGUNTA: `fc` tiene una fila por cada mes de la historia y
+# además los meses futuros. ¿Por qué nos quedamos solo con las
+# últimas `forecast_months` filas? Antes de verlo: la serie
+# acaba en su mejor mes. ¿Cuántas conversiones esperas el mes
+# siguiente? Apunta tu número.
+#
+# COMPROBACIÓN: `forecast` tiene tantos valores como marca el
+# slider, y sus fechas empiezan justo después de la última de
+# `history`.
 # ──────────────────────────────────────────────────────────
 forecast: pd.Series = ___
 
@@ -197,6 +216,10 @@ forecast: pd.Series = ___
 # Repite el último histórico en la columna forecast en esa misma
 # fecha. Streamlit dibuja las dos columnas y la transición queda
 # continua.
+#
+# COMPROBACIÓN: pruébalo primero SIN el puente (escribe `pass`
+# en su lugar) y mira el corte en la gráfica. Luego pon el
+# puente: la línea queda continua.
 # ──────────────────────────────────────────────────────────
 chart_df = pd.DataFrame({"histórico": history, "forecast": forecast})
 ___   # ← escribe aquí el bridge (1 línea)
@@ -209,15 +232,17 @@ st.caption(
     f"MAPE en hold-out: {ts.get('validation_mape', 0):.1f}%"
 )
 
-# ── El cono de incertidumbre ──────────────────────────────
+# ── La banda de incertidumbre ─────────────────────────────
 #
-# Una predicción de futuro NO es una línea, es un cono. La línea
-# de arriba era el centro. Cuanto más lejos miras, más se abre el
-# cono. Prophet ya te calculó los bordes en `fc["yhat_lower"]` y
-# `fc["yhat_upper"]` (intervalo al 80% por defecto). Sólo hay que
-# pintarlos.
+# Una predicción de futuro NO es una línea: lleva un margen. La
+# línea de arriba era el centro. Prophet ya te calculó los bordes
+# en `fc["yhat_lower"]` y `fc["yhat_upper"]` (intervalo al 80% por
+# defecto). Sólo hay que pintarlos.
+#
+# En muchas series ese margen se abre cuanto más lejos miras, como
+# un cono. No lo des por hecho: aquí lo vas a comprobar.
 st.divider()
-st.subheader("🎯 El cono de incertidumbre")
+st.subheader("🎯 La banda de incertidumbre")
 
 forecast_dates = forecast.index
 yhat_upper = fc.set_index("ds")["yhat_upper"].iloc[-forecast_months:]
@@ -251,16 +276,29 @@ fig.add_trace(go.Scatter(
 #       name="banda 80%",
 #       showlegend=True,
 #   ))
+#
+# Ojo si copias la pista: la traza va pegada al margen izquierdo,
+# sin espacios delante de `fig.add_trace`.
+#
+# PREGUNTA: "banda al 80%" quiere decir que el modelo espera que
+# el valor real caiga dentro 8 de cada 10 meses. Antes de mover
+# el slider: ¿crees que la banda será más ancha a 12 meses que a
+# 1 mes?
+#
+# COMPROBACIÓN: aparece una franja naranja alrededor del
+# forecast. Pon el slider en 1 y luego en 12 y compara la anchura
+# de la franja al principio y al final.
 # ──────────────────────────────────────────────────────────
 ___
 
 st.plotly_chart(fig, use_container_width=True)
 st.caption(
-    "El cono se abre con el horizonte: a 1 mes vista el modelo es "
-    "razonablemente seguro, a 12 meses vista admite que no lo sabe. "
-    "Si el cono es estrecho todo el rato, el modelo está sobreseguro "
-    "(probablemente mal calibrado). Si se abre demasiado, no es útil "
-    "para planificar."
+    "La banda dice entre qué valores espera el modelo que caiga cada "
+    "mes, 8 de cada 10 veces. Compara su anchura con el slider en 1 y "
+    "en 12 meses: en esta serie apenas cambia. Una banda que no se "
+    "ensancha al alejarte no es una garantía: puede que el modelo esté "
+    "demasiado seguro de la tendencia. Se comprueba mirando si los "
+    "meses que ya conocemos caen dentro de ella."
 )
 
 st.divider()

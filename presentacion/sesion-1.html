@@ -72,18 +72,18 @@
     <tr><td>Clasificador</td><td>un lead</td><td>P(convertir)</td><td>mismas columnas que en el entrenamiento</td></tr>
     <tr><td>Regresor</td><td>un lead</td><td>ACV en euros</td><td>aprendió en log, hay que deshacerlo</td></tr>
     <tr><td>Clustering</td><td>un lead</td><td>a qué grupo pertenece</td><td>escalar antes de predecir</td></tr>
-    <tr><td>Forecast</td><td>nº de meses</td><td>conversiones futuras</td><td>es un cono, no una línea</td></tr>
+    <tr><td>Forecast</td><td>nº de meses</td><td>conversiones futuras</td><td>es una banda con su margen, no una línea</td></tr>
   </table>
 </section>
 
 <section class="slide">
   <h2>El plan de hoy</h2>
   <div class="timeline">
-    <div class="card"><p class="time">Juntos</p><h3>paso_1</h3><p>Clasificador servido en Streamlit. Yo escribo, tú escribes a la vez.</p></div>
-    <div class="card"><p class="time">Reto guiado</p><h3>paso_2</h3><p>Añades regresión y clustering. Lo intentas tú, yo paso por las pantallas.</p></div>
-    <div class="card"><p class="time">Final independiente</p><h3>paso_3</h3><p>Series temporales y el cono de incertidumbre. Me llamas si te atascas.</p></div>
+    <div class="card"><p class="time">Clasificación</p><h3>paso_1</h3><p>El clasificador servido en Streamlit: la probabilidad de que un lead firme.</p></div>
+    <div class="card"><p class="time">Regresión y clustering</p><h3>paso_2</h3><p>Cuánto pagaría y a qué grupo se parece. Dos huecos con trampa.</p></div>
+    <div class="card"><p class="time">Series temporales</p><h3>paso_3</h3><p>Cuántas firmas vienen y con qué margen.</p></div>
   </div>
-  <p class="muted">Al final enseño cómo debería quedar: <code>dashboard_v1.py</code></p>
+  <p class="muted">Los tres los leemos juntos, hueco a hueco: qué hace falta, por qué, y cómo comprobamos que el resultado tiene sentido. Al final enseño cómo queda: <code>dashboard_v1.py</code></p>
 </section>
 
 <section class="slide">
