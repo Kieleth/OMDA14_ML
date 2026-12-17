@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMDA14 · Sesión 2 · El LLM, en tres niveles</title>
+<style>
+  :root { --bg:#0f1720; --fg:#e8edf2; --muted:#93a1b0; --accent:#f5a623; --blue:#5aa9e6; --card:#18232f; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .slide { display:none; height:100vh; padding:6vh 8vw; flex-direction:column; justify-content:center; }
+  .slide.active { display:flex; }
+  h1 { font-size:clamp(2rem,5vw,3.6rem); margin:0 0 .4em; line-height:1.1; }
+  h2 { font-size:clamp(1.6rem,3.6vw,2.6rem); margin:0 0 .8em; color:var(--accent); }
+  p, li, td, th { font-size:clamp(1rem,2vw,1.45rem); line-height:1.5; }
+  .muted { color:var(--muted); }
+  .big { font-size:clamp(1.3rem,3vw,2.2rem); line-height:1.35; }
+  ul { padding-left:1.2em; } li { margin:.35em 0; }
+  code { background:var(--card); padding:.1em .35em; border-radius:4px; font-size:.9em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2em; }
+  .card { background:var(--card); border-radius:10px; padding:1em 1.2em; }
+  .card h3 { margin:.1em 0 .4em; color:var(--blue); font-size:clamp(1.1rem,2.2vw,1.6rem); }
+  .card p { margin:0; font-size:clamp(.95rem,1.7vw,1.2rem); }
+  .today { outline:2px solid var(--accent); }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:.45em .7em; border-bottom:1px solid #2a3846; }
+  th { color:var(--muted); font-weight:600; }
+  .timeline { display:flex; gap:.8em; flex-wrap:wrap; }
+  .timeline .card { flex:1 1 180px; }
+  .time { color:var(--accent); font-weight:700; }
+  footer { position:fixed; bottom:2vh; right:3vw; color:var(--muted); font-size:.9rem; }
+  .hint { position:fixed; bottom:2vh; left:3vw; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+
+<section class="slide active">
+  <p class="muted">OMDA14 · Taller AI Engineering · 17 de diciembre</p>
+  <h1>Sesión 2<br>El LLM, en tres niveles</h1>
+  <p class="big">Ayer serviste cuatro modelos. Hoy vemos qué hace un LLM sin ellos, con tus datos y con tus modelos.</p>
+</section>
+
+<section class="slide">
+  <h2>Dónde estamos</h2>
+  <div class="grid">
+    <div class="card"><h3>1 · ML clásico</h3><p>Cuatro modelos entrenados con nuestros datos, servidos en Streamlit. Ayer.</p></div>
+    <div class="card today"><h3>2 · LLM solo</h3><p>Le preguntamos directamente, sin datos ni modelos. Hoy.</p></div>
+    <div class="card today"><h3>3 · LLM + herramientas</h3><p>El LLM escribe el código que usa tus datos y tus modelos. Hoy y mañana.</p></div>
+  </div>
+  <p class="muted">Mismos leads, mismos modelos. Lo que cambia es quién hace la pregunta y cómo.</p>
+</section>
+
+<section class="slide">
+  <h2>Tres niveles, cada vez con más a mano</h2>
+  <div class="timeline">
+    <div class="card"><p class="time">Sin nada</p><h3>paso_4</h3><p>El LLM lee la nota del comercial y pone un número de 0 a 100.</p></div>
+    <div class="card"><p class="time">Con tus datos</p><h3>paso_5</h3><p>Preguntas en español. El LLM escribe el pandas y lo ejecutamos sobre el DataFrame.</p></div>
+    <div class="card"><p class="time">Con tus modelos</p><h3>paso_6</h3><p>El LLM escribe código que llama al clasificador, al regresor, al cluster y al forecast.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Dos lectores para el mismo lead</h2>
+  <table>
+    <tr><th>Lector</th><th>Qué lee</th><th>Qué no ve</th></tr>
+    <tr><td>El clasificador de ayer</td><td>10 columnas del CRM: reuniones, tiempo de respuesta, canal...</td><td>la nota del comercial</td></tr>
+    <tr><td>El LLM solo</td><td>una frase: la nota del comercial</td><td>el CRM</td></tr>
+  </table>
+  <p class="big">La pregunta de paso_4: <strong>¿qué sabe cada uno que el otro no sabe?</strong></p>
+</section>
+
+<section class="slide">
+  <h2>Text-to-code</h2>
+  <p class="big">pregunta en español → <strong>el LLM escribe el código</strong> → lo ejecutamos → resultado</p>
+  <ul>
+    <li>El LLM no ve tus datos. Ve lo que le cuentes de ellos: las columnas y sus valores.</li>
+    <li>El número sale de tus datos, no de la cabeza del LLM.</li>
+    <li>Que ese número responda a tu pregunta depende del código. Por eso cada respuesta trae el suyo.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Del analista al operador</h2>
+  <p class="big">"¿Cuál es la conversión por industria?" está en los datos. Se cuenta.</p>
+  <p class="big">"¿Qué probabilidad tiene este lead de convertir?" no está en ninguna columna. <strong>Se predice.</strong></p>
+  <p class="big">El LLM no se inventa un clasificador: usa el tuyo. Para eso hacen falta dos piezas que van en pareja: lo que le <strong>dices</strong> que tiene y lo que <strong>tiene</strong> de verdad.</p>
+</section>
+
+<section class="slide">
+  <h2>Cómo trabajamos hoy</h2>
+  <div class="timeline">
+    <div class="card"><p class="time">1</p><h3>Pregunta</h3><p>La razonamos juntos antes de tocar nada.</p></div>
+    <div class="card"><p class="time">2</p><h3>Rellenar</h3><p>Con la pista que cada hueco tiene encima.</p></div>
+    <div class="card"><p class="time">3</p><h3>Comprobar</h3><p>¿Tiene sentido lo que sale? ¿Cómo notarías que está mal?</p></div>
+  </div>
+  <p class="muted">Hoy los huecos avisan en amarillo: "HUECO n pendiente". No es un error, es por dónde vas.</p>
+</section>
+
+<section class="slide">
+  <h2>Antes de empezar</h2>
+  <ul>
+    <li><code>git fetch</code> y <code>git checkout session-2</code></li>
+    <li><code>.env</code> en la raíz con <code>OPENAI_API_KEY=sk-...</code></li>
+    <li><code>python setup_check.py</code> (hoy sin <code>--skip-api</code>): todo en verde</li>
+    <li><code>streamlit run session2/exercises/paso_4.py</code></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Lo que te llevas</h2>
+  <ul>
+    <li><code>ask_my_data.py</code>: preguntas en español a tu propio CSV. Cambias dos variables.</li>
+    <li>El patrón text-to-code, con sus cuatro pasos y el punto donde hay que desconfiar.</li>
+    <li>Tus modelos de ayer, usados por un LLM: <code>dashboard_v2.py</code>.</li>
+  </ul>
+  <p class="muted">Mañana cerramos: qué pondrías en marcha para cada tarea, y por qué.</p>
+</section>
+
+<footer id="counter"></footer>
+<div class="hint">← → o espacio para avanzar</div>
+
+<script>
+  var slides = document.querySelectorAll(".slide");
+  var current = 0;
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    for (var i = 0; i < slides.length; i++) { slides[i].classList.toggle("active", i === current); }
+    document.getElementById("counter").textContent = (current + 1) + " / " + slides.length;
+    location.hash = current + 1;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { show(current + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { show(current - 1); }
+    if (e.key === "Home") { show(0); }
+    if (e.key === "End") { show(slides.length - 1); }
+  });
+  document.addEventListener("click", function (e) {
+    if (e.clientX > window.innerWidth / 2) { show(current + 1); } else { show(current - 1); }
+  });
+  var start = parseInt(location.hash.replace("#", ""), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
