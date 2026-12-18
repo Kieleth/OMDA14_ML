@@ -7,7 +7,7 @@ El taller publica el contenido de cada sesión en una rama distinta:
 | Pre-clase | `main` |
 | 16 dic (S1) | `session-1` |
 | 17 dic (S2) | `session-2` |
-| 18 dic (S3) | `session-3` |
+| Enero (S3) | `session-3` |
 
 Cada rama es **acumulativa**: `session-2` incluye lo de S1, `session-3` lo de S1 y S2.
 

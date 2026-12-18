@@ -2,7 +2,9 @@
 
 Taller práctico online de tres sesiones impartido por **Luis Guzmán** (ISDI, Master Data Analysis & AI). Construirás un dashboard en Streamlit que sirve cuatro modelos de ML clásicos sobre un dataset B2B sintético, y los compararás contra varios enfoques LLM. Al final tendrás criterio para decidir qué desplegarías en producción y por qué.
 
-**Fechas**: 16, 17 y 18 de diciembre, de 18:00 a 20:30 (hora de Madrid), online por Zoom. Detalles en la sección _Las tres sesiones_ más abajo.
+**Fechas**: sesiones 1 y 2, el 16 y 17 de diciembre, de 18:00 a 20:30 (hora de Madrid), online por Zoom. La sesión 3 pasa a enero: la fecha la confirma Luis por el chat de la edición. Detalles en la sección _Las tres sesiones_ más abajo.
+
+**¿Te falta alguna sesión o quieres llegar a enero con todo entendido?** Empieza por [`PONTE_AL_DIA.md`](PONTE_AL_DIA.md).
 
 ---
 
@@ -95,7 +97,7 @@ Abre la carpeta `OMDA14_ML` en VS Code y abre [`PRE_CLASS_CHECKLIST.md`](PRE_CLA
 |---|---|---|
 | S1 | 16 dic (mié) | Streamlit + 4 modelos clásicos |
 | S2 | 17 dic (jue) | tres modos LLM sobre el dashboard |
-| S3 | 18 dic (vie) | comparación + ship-it |
+| S3 | enero (fecha y hora por confirmar) | comparación + ship-it |
 
 Q&A es fluido durante toda la sesión. Resolvemos las dudas a medida que aparecen.
 
@@ -122,7 +124,7 @@ Este repo arranca solo con el **kit de pre-clase** en la rama `main` (lo que nec
 | Pre-clase (ahora) | `main` | Sólo el kit de pre-clase |
 | 16 dic · S1 | `session-1` | Pre-clase + ejercicios S1 |
 | 17 dic · S2 | `session-2` | Pre-clase + S1 + ejercicios S2 |
-| 18 dic · S3 | `session-3` | Pre-clase + S1 + S2 + ejercicios S3 |
+| Enero · S3 | `session-3` | Pre-clase + S1 + S2 + ejercicios S3 |
 
 En los primeros 20 minutos de cada sesión, te pediremos que cambies de rama:
 
@@ -192,4 +194,4 @@ Cuanto más concreto, antes lo arreglamos. "No me funciona" no ayuda; "el paso 8
 
 Durante la clase: pregunta cuando quieras. Q&A fluido.
 
-Nos vemos el 16 de diciembre.
+Nos vemos en enero.
