@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMDA14 · Sesión 3 · Se la enseñamos a alguien</title>
+<style>
+  :root { --bg:#0f1720; --fg:#e8edf2; --muted:#93a1b0; --accent:#f5a623; --blue:#5aa9e6; --card:#18232f; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .slide { display:none; height:100vh; padding:6vh 8vw; flex-direction:column; justify-content:center; }
+  .slide.active { display:flex; }
+  h1 { font-size:clamp(2rem,5vw,3.6rem); margin:0 0 .4em; line-height:1.1; }
+  h2 { font-size:clamp(1.6rem,3.6vw,2.6rem); margin:0 0 .8em; color:var(--accent); }
+  p, li, td, th { font-size:clamp(1rem,2vw,1.45rem); line-height:1.5; }
+  .muted { color:var(--muted); }
+  .big { font-size:clamp(1.3rem,3vw,2.2rem); line-height:1.35; }
+  ul { padding-left:1.2em; } li { margin:.35em 0; }
+  code { background:var(--card); padding:.1em .35em; border-radius:4px; font-size:.9em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2em; }
+  .card { background:var(--card); border-radius:10px; padding:1em 1.2em; }
+  .card h3 { margin:.1em 0 .4em; color:var(--blue); font-size:clamp(1.1rem,2.2vw,1.6rem); }
+  .card p { margin:0; font-size:clamp(.95rem,1.7vw,1.2rem); }
+  .today { outline:2px solid var(--accent); }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:.45em .7em; border-bottom:1px solid #2a3846; }
+  th { color:var(--muted); font-weight:600; }
+  .timeline { display:flex; gap:.8em; flex-wrap:wrap; }
+  .timeline .card { flex:1 1 180px; }
+  .time { color:var(--accent); font-weight:700; }
+  footer { position:fixed; bottom:2vh; right:3vw; color:var(--muted); font-size:.9rem; }
+  .hint { position:fixed; bottom:2vh; left:3vw; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+
+<section class="slide active">
+  <p class="muted">OMDA14 · Taller AI Engineering · 18 de diciembre</p>
+  <h1>Sesión 3<br>Se la enseñamos a alguien</h1>
+  <p class="big">Tenemos una herramienta que funciona. Hoy la usa otra persona.</p>
+</section>
+
+<section class="slide">
+  <h2>Dónde estamos</h2>
+  <div class="grid">
+    <div class="card"><h3>1 · Los modelos</h3><p>Cuatro modelos entrenados con nuestros datos, servidos en Streamlit.</p></div>
+    <div class="card"><h3>2 · El LLM</h3><p>Solo, con tus datos y con tus modelos. Hoy cerramos el paso 6.</p></div>
+    <div class="card today"><h3>3 · Alguien la usa</h3><p>Una compañera prueba la herramienta y hace preguntas normales.</p></div>
+  </div>
+  <p class="muted">Un cuaderno es para nosotros. Una app es para que la use otra persona. Hoy vemos qué pasa cuando la usa.</p>
+</section>
+
+<section class="slide">
+  <h2>Primero, lo que quedó ayer: paso 6</h2>
+  <p class="big">La misma pregunta, dos veces. Una al <strong>analista</strong>, que solo tiene los datos. Otra al <strong>operador</strong>, que además tiene tus modelos.</p>
+  <ul>
+    <li><code>git checkout session-3</code></li>
+    <li><code>streamlit run session2/exercises/paso_6.py</code></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>La herramienta: Radar de leads</h2>
+  <p class="big">Se la pedimos a un LLM con tres frases:</p>
+  <ul>
+    <li>"Hazme una app que cargue un CSV de leads y le ponga a cada uno su probabilidad de firmar."</li>
+    <li>"Añade arriba la precisión del modelo."</li>
+    <li>"Añade un simulador: qué pasaría si cambio algo del lead."</li>
+  </ul>
+  <p class="big">Funciona, se ve bien y no da errores. <strong>No la hemos leído.</strong></p>
+  <p class="muted"><code>streamlit run session3/app.py</code></p>
+</section>
+
+<section class="slide">
+  <h2>Cómo trabajamos hoy</h2>
+  <div class="timeline">
+    <div class="card"><p class="time">1</p><h3>La escena</h3><p>Alguien usa la herramienta.</p></div>
+    <div class="card"><p class="time">2</p><h3>Algo no cuadra</h3><p>Y no sabemos por qué.</p></div>
+    <div class="card"><p class="time">3</p><h3>Qué haría yo</h3><p>Dónde miro y en qué orden.</p></div>
+    <div class="card"><p class="time">4</p><h3>Lo que faltaba</h3><p>Qué no le contamos al LLM.</p></div>
+  </div>
+  <p class="muted">Hoy conduzco yo. Tú opinas en el chat antes de cada paso.</p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 1</p>
+  <h2>Marta sube su hoja</h2>
+  <p class="big">Marta, de Finanzas. Tiene 100 leads suyos y sabe cómo acabó cada uno.</p>
+  <p class="big">La app dice: <strong>100 leads, 100 con demo pedida.</strong></p>
+  <p class="big">Al chat: Marta dice que eso es imposible. ¿Dónde mirarías primero?</p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 1 · qué haría yo</p>
+  <h2>Mirar su hoja, y luego por dónde entra</h2>
+  <ul>
+    <li>Abro su hoja al lado de la app. En la columna de demo hay <code>True</code>, <code>False</code>, <code>yes</code>, <code>no</code>, <code>N</code>.</li>
+    <li>Abro el código justo donde se lee la hoja.</li>
+    <li>Para Python, cualquier texto que no esté vacío es verdadero: <code>bool("False")</code> da <code>True</code>.</li>
+  </ul>
+  <p class="big">El LLM hizo lo que le pedimos: cargar un CSV. Nadie le contó qué había dentro, ni que ya teníamos unas reglas de limpieza.</p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 2</p>
+  <h2>"Yo te pasé 100"</h2>
+  <p class="big">Arreglado: la hoja pasa por las reglas de limpieza. Ahora salen <strong>65 con demo</strong>.</p>
+  <p class="big">Y salen <strong>96 leads</strong>. Marta: "Oye, pero yo te pasé cien."</p>
+  <p class="big">Al chat: ¿qué es peor, cuatro leads que desaparecen sin avisar, o esos cuatro puntuados como si nada aunque traigan un dato imposible?</p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 2 · qué haría yo</p>
+  <h2>Que la herramienta diga lo que ha hecho</h2>
+  <table>
+    <tr><th>Recibidas</th><th>Puntuadas</th><th>Fuera</th></tr>
+    <tr><td>100</td><td>96</td><td>4: una empresa con -1 empleados, dos con 999.999 y una respuesta de 5.000 horas</td></tr>
+  </table>
+  <p class="big">Uno de los cuatro, Bolero Labs, pidió demo y firmó. Lo dejamos fuera por un -1 en empleados.</p>
+  <p class="big">Una herramienta se gana la confianza cuando dice lo que <strong>no</strong> ha podido hacer.</p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 3</p>
+  <h2>"¿Y suele acertar?"</h2>
+  <p class="big">Señalamos arriba: <strong>Precisión del modelo: 93 %</strong>. De cada 100 veces que dice "firma" o "no firma", acierta 93.</p>
+  <p class="big">Marta mira su lista. De los 25 leads a los que la app da más de un 70 %, firmaron 15.</p>
+  <p class="big">Al chat: con un 93 % de precisión, ¿cuántos de esos 25 esperabas que firmaran?</p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 3 · qué haría yo</p>
+  <h2>Preguntar de dónde sale el 93</h2>
+  <table>
+    <tr><th>Examen</th><th>El modelo</th><th>Decir siempre "no&nbsp;firma"</th></tr>
+    <tr><td>Los 697, con los 557 con los que aprendió</td><td>649&nbsp;de&nbsp;697 (93&nbsp;%)</td><td>423</td></tr>
+    <tr><td>Los 140 que no vio</td><td>100&nbsp;de&nbsp;140 (71&nbsp;%)</td><td>85</td></tr>
+    <tr><td>La hoja de Marta</td><td>72&nbsp;de&nbsp;96 (75&nbsp;%)</td><td>62</td></tr>
+  </table>
+  <p class="big">El 93 era un examen con las preguntas ya vistas. Pedimos "la precisión" y no dijimos con qué leads.</p>
+  <p class="big">Al chat: 71 contra 61. ¿Vale diez puntos una herramienta?</p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 3 · segunda parte</p>
+  <h2>Cuando dice 80 %, ¿qué significa?</h2>
+  <table>
+    <tr><th>La app dice</th><th>En la hoja de Marta firmaron</th></tr>
+    <tr><td>menos del 10&nbsp;%</td><td>1 de 23</td></tr>
+    <tr><td>10 a 30&nbsp;%</td><td>2 de 16</td></tr>
+    <tr><td>30 a 50&nbsp;%</td><td>4 de 13</td></tr>
+    <tr><td>50 a 70&nbsp;%</td><td>12 de 19</td></tr>
+    <tr><td>70 a 90&nbsp;%</td><td>11 de 20</td></tr>
+    <tr><td>más del 90&nbsp;%</td><td>4 de 5</td></tr>
+  </table>
+  <p>Los 25 de arriba: firmaron 15. En toda su hoja: 34 de 96. <strong>La lista sirve para separar arriba de abajo. El orden del medio no dice nada.</strong></p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 4</p>
+  <h2>Marta juega con un lead</h2>
+  <p class="big">Quinoa Studio. La app le da un 88 % y firmó. Le respondimos en 2,6 horas.</p>
+  <p class="big">Marta mueve el mando: ¿y si hubiéramos respondido en media hora?</p>
+  <p class="big">Al chat: ¿la probabilidad sube o baja?</p>
+</section>
+
+<section class="slide">
+  <p class="muted">Escena 4 · qué haría yo</p>
+  <h2>Baja al 43 %. Y no tengo arreglo</h2>
+  <ul>
+    <li>Lo que sí puedo hacer: mirar qué vio el modelo al aprender.</li>
+    <li>Leads respondidos en menos de una hora: <strong>6</strong>. Firmó <strong>1</strong>.</li>
+    <li>El modelo no sabe que responder rápido sea malo. Ha visto seis casos.</li>
+  </ul>
+  <p class="big">Se lo digo a Marta tal cual: en esa zona el simulador no vale. Y hago que la app avise.</p>
+</section>
+
+<section class="slide">
+  <h2>Lo que ahora le cuento al LLM antes de pedirle nada</h2>
+  <div class="timeline">
+    <div class="card"><p class="time">Escenas 1 y 2</p><h3>Los datos</h3><p>Qué hay en cada columna, dónde están las reglas de limpieza y qué hacer con lo que no encaja.</p></div>
+    <div class="card"><p class="time">Escena 3</p><h3>El número</h3><p>Para qué es, con qué leads se mide y con qué se compara.</p></div>
+    <div class="card"><p class="time">Escena 4</p><h3>El límite</h3><p>Qué tiene que decir la herramienta cuando no sabe.</p></div>
+  </div>
+  <p class="muted">Las tres frases del principio no decían nada de esto.</p>
+</section>
+
+<section class="slide">
+  <h2>Las tres frases, otra vez</h2>
+  <ul>
+    <li>"Carga un CSV de leads. Vienen sucios: límpialos con las reglas de <code>limpieza.py</code> y dime qué filas dejas fuera y por qué."</li>
+    <li>"Enseña cuántos acierta el modelo con los leads que no vio al entrenar, y al lado cuántos acertaría decir siempre que no."</li>
+    <li>"Añade un simulador. Debajo, di de cuántos leads parecidos aprendió el modelo. Si son pocos, avisa."</li>
+  </ul>
+  <p class="muted">Más largas. Cada añadido sale de una pregunta de Marta.</p>
+</section>
+
+<section class="slide">
+  <h2>El día, en una tabla</h2>
+  <table>
+    <tr><th>Marta</th><th>La app decía</th><th>Lo que había</th></tr>
+    <tr><td>Sube su hoja</td><td>100 con demo</td><td>66. El texto "False" contaba como sí</td></tr>
+    <tr><td>Cuenta sus leads</td><td>96, sin avisar</td><td>4 fuera por un dato imposible</td></tr>
+    <tr><td>"¿Suele acertar?"</td><td>93&nbsp;%</td><td>71&nbsp;% con leads que no vio. Decir siempre que no: 61&nbsp;%</td></tr>
+    <tr><td>Juega con un lead</td><td>responder antes: de 88 a 43&nbsp;%</td><td>6 leads así al aprender</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Lo que te llevas</h2>
+  <ul>
+    <li><code>session3/app.py</code>: la herramienta tal como salió.</li>
+    <li><code>session3/app_final.py</code>: la misma al final del día. Busca <code>CAMBIO</code>.</li>
+    <li>Las preguntas de Marta, que valen para cualquier herramienta: ¿ha leído bien mis datos?, ¿acierta con casos que no conocía?, ¿sabe de lo que habla aquí?</li>
+  </ul>
+  <p class="muted">Enséñale la tuya a alguien antes de darla por buena.</p>
+</section>
+
+
+<footer id="counter"></footer>
+<div class="hint">← → o espacio para avanzar</div>
+
+<script>
+  var slides = document.querySelectorAll(".slide");
+  var current = 0;
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    for (var i = 0; i < slides.length; i++) { slides[i].classList.toggle("active", i === current); }
+    document.getElementById("counter").textContent = (current + 1) + " / " + slides.length;
+    location.hash = current + 1;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { show(current + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { show(current - 1); }
+    if (e.key === "Home") { show(0); }
+    if (e.key === "End") { show(slides.length - 1); }
+  });
+  document.addEventListener("click", function (e) {
+    if (e.clientX > window.innerWidth / 2) { show(current + 1); } else { show(current - 1); }
+  });
+  var start = parseInt(location.hash.replace("#", ""), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>
